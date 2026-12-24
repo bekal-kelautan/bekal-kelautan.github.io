@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bekal Teknik Kelautan</title><link rel="stylesheet" href="gaya.css"></head>
+<body>
+<header class="atas"><span class="merek">Bekal Teknik Kelautan</span><a href="alapan.html">Panduan ALAPAN</a><a href="kalkulator.html">Kalkulator</a></header>
+<section class="pembuka"><img src="gambar/anjungan.jpg" alt="Anjungan lepas pantai berkaki empat dengan crane kuning di tengah laut">
+<div class="lebar"><h1>Belajar kelautan tanpa mulai dari nol</h1><p>Panduan dan alat hitung dari mahasiswa untuk adik tingkat, supaya kamu paham alurnya dan tidak mengulang kesalahan yang sama.</p><a class="tombol utama" href="alapan.html">Buka panduan ALAPAN</a><a class="tombol" href="kalkulator.html">Buka kalkulator</a></div></section>
+<section class="dalam"><div class="lebar"><h2>Tugas besar ALAPAN, tahap demi tahap</h2><p>Setiap tahap berisi yang dikerjakan, yang harus dicek, dan kesalahan yang sering terjadi. Ada juga arti hasil yang merah, latihan sidang, daftar periksa, dan kamus.</p><ol class="langkah" id="langkah"></ol><a class="tombol utama" href="alapan.html#jaket">Kenali bagian jacket</a></div>
+<img src="gambar/penampang.jpg" loading="lazy" alt="Penampang anjungan: geladak, jacket di dalam air, dan pile yang masuk ke lapisan tanah"></section>
+<section><img class="pita" src="gambar/breakwater.jpg" loading="lazy" alt="Breakwater tumpukan batu dengan jalan beton dan lampu suar merah di ujungnya">
+<div class="lebar alat"><h2>17 kalkulator dengan langkah hitungannya</h2><p>Pakai untuk mengecek hitungan tanganmu. Semua contohnya angka umum, bukan data proyek.</p><div class="grup">
+<div><h3>Gelombang</h3><a href="kalkulator.html#gelombang">Gelombang linier</a><a href="kalkulator.html#gumbel">Periode ulang (Gumbel)</a><a href="kalkulator.html#breakwater">Breakwater batu</a></div>
+<div><h3>Anjungan</h3><a href="kalkulator.html#kedalaman">Kedalaman dan elevasi deck</a><a href="kalkulator.html#morison">Gaya gelombang (Morison)</a><a href="kalkulator.html#angin">Beban angin API</a><a href="kalkulator.html#tubular">UC member tubular</a><a href="kalkulator.html#cekhasil">Cek hasil analisis</a></div>
+<div><h3>Geoteknik</h3><a href="kalkulator.html#pile">Kapasitas aksial pile</a><a href="kalkulator.html#mudmat">Daya dukung dangkal</a><a href="kalkulator.html#rankine">Tekanan tanah aktif</a><a href="kalkulator.html#konsolidasi">Konsolidasi dan PVD</a></div>
+<div><h3>Konstruksi dan alat bantu</h3><a href="kalkulator.html#lifting">Lifting</a><a href="kalkulator.html#tshd">Produktivitas TSHD</a><a href="kalkulator.html#rab">RAB bertingkat</a><a href="kalkulator.html#beton">Kuat tekan beton</a><a href="kalkulator.html#konversi">Konversi satuan</a></div>
+</div></div></section>
+<footer class="kaki lebar"><h2>Sebelum memakai</h2><ul><li>Soal, dosen, dan standar asli selalu lebih tinggi dari isi situs ini.</li><li>Tulis hitungan dan alasanmu sendiri di laporan.</li><li>Kalau menemukan kesalahan, beri tahu pengurus situs supaya angkatan berikutnya tidak ikut salah.</li></ul><p class="redup">Gambar di situs ini adalah ilustrasi 3D, bukan foto proyek nyata. Ukurannya tidak untuk dijadikan acuan desain.</p></footer>
+<script src="alapan-isi.js"></script>
+<script>document.getElementById("langkah").innerHTML=TAHAP.map((t,i)=>`<li><a href="alapan.html#t${i+1}">${t.nama.replace(/</g,"&lt;")}</a></li>`).join("")</script>
+</body></html>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Kelautan</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--panel:#e9f1f1;--laut:#c4dfe3;--laut2:#9cc7ce;--darat:#e6d3a3;--ink:#0c2b34;--ink2:#46636b;--garis:#c5d5d7;--aksen:#b93a08;--ok:#17694a;--gagal:#b3261e;--field:#fff;--dalam:#07404c}
+@media(prefers-color-scheme:dark){:root{--bg:#081e25;--panel:#0f2d36;--laut:#17505d;--laut2:#2b6c7a;--darat:#8a7336;--ink:#e6f0f1;--ink2:#a2bcc1;--garis:#264751;--aksen:#ff9a5c;--ok:#6fd0a4;--gagal:#ff9a90;--field:#081e25;--dalam:#053640}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+h1,h2,h3,.merek{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-weight:600;line-height:1.2;margin:0}
+nav{background:var(--dalam);color:#eef7f7;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
+.merek{font-size:1.25rem;padding:0 10px 12px}
+.balik{margin:0;padding:0 10px 8px;font-size:.92rem}a{color:var(--aksen)}nav a{color:#fff}
+nav h2{font-size:.9rem;color:#ffa264;padding:14px 10px 4px}
+nav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:.95rem;padding:6px 10px;border-radius:4px;cursor:pointer}
+nav button:hover{background:#14596a}
+nav button[aria-current=page]{background:#fff;color:#07404c}
+#pilih{display:none}
+main{padding:0 0 60px;min-width:0}main>:not(.kepala){margin-inline:32px;max-width:1120px}
+.kepala{position:relative;min-height:210px;display:flex;align-items:flex-end;padding:24px 32px;margin-bottom:18px;background:#07404c;color:#fff;overflow:hidden}
+.kepala img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.kepala img.p{object-position:50% 46%}.kepala img.b{object-position:50% 52%}
+.kepala::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,38,47,.88),rgba(3,38,47,.62) 45%,rgba(3,38,47,.05) 80%)}
+.kepala div{position:relative;z-index:1}.kepala .ket{color:#dcebed;margin:8px 0 0;max-width:56ch}
+h1{font-size:clamp(1.8rem,3.4vw,2.5rem);text-wrap:balance}
+.ket{color:var(--ink2);max-width:70ch;margin:6px 0 16px}
+.alat{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.alat button,.tbl button{font:inherit;font-size:.92rem;padding:6px 12px;border:1px solid var(--ink2);border-radius:4px;background:var(--bg);color:var(--ink);cursor:pointer}
+.alat button:hover,.tbl button:hover{background:var(--panel)}
+:focus-visible{outline:3px solid var(--aksen);outline-offset:1px}
+.isi{display:grid;grid-template-columns:minmax(250px,320px) minmax(0,1fr);gap:28px;align-items:start}
+h2.j{font-size:1.1rem;margin-bottom:10px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 140px;gap:2px 8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--garis)}
+.f.lebar{grid-template-columns:1fr}
+.f label{font-size:.95rem;line-height:1.3}
+.f small{grid-column:1/-1;color:var(--ink2);font-size:.84rem;line-height:1.35}
+.kotak{display:flex;align-items:center;gap:6px}
+.kotak span{font-size:.86rem;color:var(--ink2);min-width:46px}
+input,select,textarea{font:inherit;font-variant-numeric:tabular-nums;width:100%;min-width:0;padding:5px 7px;border:1px solid var(--ink2);border-radius:4px;background:var(--field);color:var(--ink)}
+.kotak input{text-align:right}
+.f.pilihan{grid-template-columns:1fr}
+[aria-invalid=true]{border:2px solid var(--gagal)}
+.gulir{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.93rem;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left;color:var(--ink2);font-size:.86rem;vertical-align:bottom}
+th,td{padding:6px 8px;border-bottom:1px solid var(--garis)}
+.tbl td{padding:3px}.tbl input{min-width:62px}.tbl select{min-width:150px}
+.hasil td:nth-child(2){text-align:right;font-weight:600;font-size:1.08rem;white-space:nowrap}
+.hasil tr.k td{background:var(--panel)}.hasil tr.k td:nth-child(2){color:var(--aksen);font-size:1.3rem}
+.ok{color:var(--ok);font-weight:600}.gagal{color:var(--gagal);font-weight:600}
+.awas{border:1px solid var(--gagal);border-radius:4px;padding:8px 12px;margin:0 0 14px}
+.awas p{margin:3px 0}
+svg{display:block;width:100%;height:auto;background:var(--bg);border:1px solid var(--garis);margin-bottom:16px}
+svg text{fill:var(--ink);font:17px "Segoe UI",sans-serif}
+.lang{margin-top:34px}
+.lang li{padding:10px 0;border-bottom:1px solid var(--garis)}
+.lang ol{padding-left:26px;margin:0}
+.lang .r{display:block;font-family:Cambria,"Times New Roman",serif;font-size:1.08rem;overflow-wrap:anywhere}
+.catat{color:var(--ink2);font-size:.92rem;margin-top:22px;max-width:75ch}
+.isi.satu{grid-template-columns:minmax(0,760px)}
+.isi>section{min-width:0}
+@media(max-width:1000px){.isi{grid-template-columns:minmax(0,1fr)}}
+.hasil td.kata{white-space:normal;font-size:1rem}.hasil tr.k td.kata{font-size:1.1rem}
+@media(max-width:760px){.hasil td{padding:6px 4px}body{display:block}nav{position:static;height:auto;border:0;padding:12px 16px}nav .daftar{display:none}#pilih{display:block}.merek{padding:0 0 8px}main{padding:0 0 40px}main>:not(.kepala){margin-inline:16px}.kepala{padding:20px 16px;min-height:190px}.kepala::after{background:rgba(3,38,47,.70)}}
+@media print{.kepala{min-height:0;padding:0;background:none;color:#000}.kepala img,.kepala::after{display:none}.kepala .ket{color:#333}main>:not(.kepala){margin-inline:0}nav,.alat,.tbl button{display:none!important}body{display:block}main{padding:0}.isi{grid-template-columns:1fr 1.4fr}}
+</style>
+</head>
+<body>
+<nav aria-label="Daftar kalkulator"><div class="merek">Kalkulator Kelautan</div><p class="balik"><a href="index.html">Beranda</a> · <a href="alapan.html">Panduan ALAPAN</a></p><select id="pilih" aria-label="Pilih kalkulator"></select><div class="daftar" id="daftar"></div></nav>
+<main id="utama"></main>
+
+<script id="mesin">
+"use strict";
+const g=9.81,PI=Math.PI,rad=x=>x*PI/180,deg=x=>x*180/PI;
+// Angka ditampilkan dengan koma desimal dan spasi sebagai pemisah ribuan
+function fmt(x,d=3){if(typeof x==="string")return x;if(!isFinite(x))return"–";let s=Math.abs(x).toFixed(d).split(".");s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,"\u202f");return(x<0&&+x.toFixed(d)!==0?"−":"")+s.join(",")}
+function angka(s){if(typeof s==="number")return s;s=String(s).replace(/[\s\u202f]/g,"").replace(/−/g,"-");if(s==="")return NaN;if(s.includes(",")&&s.includes("."))s=s.lastIndexOf(",")>s.lastIndexOf(".")?s.replace(/\./g,"").replace(",","."):s.replace(/,/g,"");else s=s.replace(",",".");return Number(s)}
+const naik=(x,s)=>s>0?Math.ceil(x/s-1e-9)*s:x;
+const daftarAngka=t=>String(t).split(/[\n;]+|\s+/).filter(x=>x.trim()).map(angka);
+const rata=a=>a.reduce((p,c)=>p+c,0)/a.length;
+const sd=(a,dd)=>{const m=rata(a);return Math.sqrt(a.reduce((p,c)=>p+(c-m)**2,0)/(a.length-dd))};
+
+function gel(T,h){const w=2*PI/T,k0=w*w/g;let k=k0/Math.sqrt(Math.tanh(k0*h));
+ for(let i=0;i<60;i++){const t=Math.tanh(k*h),f=g*k*t-w*w,df=g*t+g*k*h*(1-t*t);k-=f/df}
+ const L=2*PI/k,x=2*k*h,n=.5*(1+(x>600?0:x/Math.sinh(x)));return{w,k,L,C:L/T,n,Cg:n*L/T}}
+function transformasi(H0,T,h0,a0,h){const s0=gel(T,h0),s=gel(T,h),a=Math.asin(s.C/s0.C*Math.sin(rad(a0)));
+ const Ks=Math.sqrt(s0.Cg/s.Cg),Kr=Math.sqrt(Math.cos(rad(a0))/Math.cos(a));return{Ks,Kr,a:deg(a),H:H0*Ks*Kr,s0,s}}
+function gelRencana(H0,T,h0,a0,muka,za,zb,kb){let b=null;const uji=(h,nama,z)=>{if(h<=0.05)return;const t=transformasi(H0,T,h0,a0,h),H=Math.min(t.H,kb*h);if(!b||H>b.H)b={H,h,nama,z,t,pecah:t.H>kb*h-1e-6}};
+ let lo=.05,hi=50;for(let i=0;i<80;i++){const m=(lo+hi)/2;transformasi(H0,T,h0,a0,m).H>kb*m?lo=m:hi=m}const hk=(lo+hi)/2;
+ for(const[nama,e]of muka){for(let i=0;i<=200;i++){const z=zb+(za-zb)*i/200;uji(e-z,nama,z)}const z=e-hk;if(z>=zb&&z<=za)uji(hk,nama,z)}
+ if(!b)throw Error("Semua muka air berada di bawah dasar laut. Periksa elevasi dasar dan muka air.");b.hk=hk;return b}
+const cosh=Math.cosh,sinh=Math.sinh;
+function rasioKin(k,h,s){const a=k*h;return a>300?Math.exp(k*(s-h)):cosh(k*s)/sinh(a)}
+function morison(p){const{H,T,d,Cd,Cm,rho,Us,Ub,kin,blk}=p,D=p.D+2*p.mg/1000,W=gel(T,d),N=200,dz=d/N;
+ const lapis=[];for(let i=0;i<=N;i++){const s=i*dz,c=(i===0||i===N?1:i%2?4:2)*dz/3,r=rasioKin(W.k,d,s);lapis.push([s,c,kin*H/2*W.w*r,blk*(Ub+(Us-Ub)*s/d)])}
+ const pada=f=>{const C=Math.cos(f),S=Math.sin(f);let F=0,M=0,Fd=0,Fi=0;for(const[s,c,u0,U]of lapis){const u=u0*C+U,a=-u0*W.w*S,fd=.5*rho*Cd*D*u*Math.abs(u),fi=rho*Cm*PI*D*D/4*a;Fd+=fd*c;Fi+=fi*c;F+=(fd+fi)*c;M+=(fd+fi)*s*c}return{F,M,Fd,Fi}};
+ let mF={F:0},mM={M:0},kurva=[],FD=0,FI=0;for(let i=-180;i<=180;i+=.5){const r=pada(rad(i));kurva.push([i,r.F/1000,r.Fd/1000,r.Fi/1000]);if(Math.abs(r.F)>Math.abs(mF.F))mF={...r,f:i};if(Math.abs(r.M)>Math.abs(mM.M))mM={...r,f:i};FD=Math.max(FD,Math.abs(r.Fd));FI=Math.max(FI,Math.abs(r.Fi))}
+ const um=lapis[N][2]+Math.abs(lapis[N][3]);return{W,D,mF,mM,FD,FI,kurva,um,KC:um*T/D}}
+function anginAPI(U0,z,t){const C=.0573*Math.sqrt(1+.15*U0),U=U0*(1+C*Math.log(z/10)),I=.06*(1+.043*U0)*(z/10)**-.22;return{C,U,I,u:U*(1-.41*I*Math.log(t/3600))}}
+const E_BAJA=199948;
+function Fa_tekan(Fy,s,E=E_BAJA){const Cc=Math.sqrt(2*PI*PI*E/Fy);if(s<Cc){const q=s/Cc;return{Cc,Fa:(1-q*q/2)*Fy/(5/3+3*q/8-q**3/8)}}return{Cc,Fa:12*PI*PI*E/(23*s*s)}}
+function tubular(p){const E=E_BAJA,Fy=p.Fy,D=(p.D-2*p.kor)*10,t=(p.t-p.kor)*10,d=D-2*t;if(t<=0||d<=0)throw Error("Tebal dinding tidak masuk akal terhadap diameter atau korosi.");
+ const A=PI/4*(D*D-d*d),I=PI/64*(D**4-d**4),S=I/(D/2),r=Math.sqrt(I/A),dt=D/t;if(dt>300)throw Error("D/t lebih dari 300, di luar cakupan API RP 2A.");
+ let Fxc=Fy,Fxe=null;if(dt>60){Fxe=.6*E/dt;Fxc=Math.min(Fy*(1.64-.23*dt**.25),Fxe,Fy)}
+ const s=p.K*p.L*1000/r,x=p.am,o=Fa_tekan(Fxc,s),Fa=o.Fa*x,b=Fy*D/(E*t);
+ const Fb=(dt<=10340/Fy?.75:dt<=20680/Fy?.84-1.74*b:.72-.58*b)*Fy*x;
+ const fa=p.P*1e3/A,fb=p.M*1e6/S,fv=2*p.V*1e3/A,Fv=.4*Fy*x,Fe=12*PI*PI*E/(23*s*s)*x;let uc,rumus;
+ if(p.jenis==="Tarik"){uc=fa/(.6*Fy*x)+fb/Fb;rumus="fa/0,6Fy + fb/Fb"}
+ else if(fa/Fa<=.15){uc=fa/Fa+fb/Fb;rumus="fa/Fa + fb/Fb (karena fa/Fa ≤ 0,15)"}
+ else{const u1=fa>=Fe?Infinity:fa/Fa+p.Cm*fb/((1-fa/Fe)*Fb),u2=fa/(.6*Fxc*x)+fb/Fb;uc=Math.max(u1,u2);rumus=u1>=u2?"fa/Fa + Cm·fb/[(1 − fa/Fe′)·Fb]":"fa/0,6Fxc + fb/Fb"}
+ return{A,I,S,r,dt,s,Cc:o.Cc,Fa,Fb,fa,fb,fv,Fv,Fe,Fxc,uc,rumus,ucv:fv/Fv}}
+const PASIR={"Pasir-lanau sedang":[.29,67,12,3000],"Pasir sedang / pasir-lanau padat":[.37,81,20,5000],"Pasir padat / pasir-lanau sangat padat":[.46,96,40,10000],"Pasir sangat padat":[.56,115,50,12000]};
+function kapasitasPile(D,t,lap){let z=0,p0=0,Qso=0,Qsi=0;const kurva=[[0,0]],kel=PI*D,Di=D-2*t,kelI=PI*Di;let f=0,q=0;if(Di<=0)throw Error("Tebal pile terlalu besar.");
+ for(const[jenis,tb,gm,sa,sb]of lap){const n=Math.max(1,Math.ceil(tb/.1)),dz=tb/n,ps=PASIR[jenis];
+  for(let i=0;i<n;i++){const pm=p0+gm*dz/2;if(ps)f=Math.min(ps[0]*pm,ps[1]);else{const su=sa+(sb-sa)*(i+.5)/n,psi=su/pm;f=su>0?su*Math.min(1,.5*psi**(psi<=1?-.5:-.25)):0}
+   Qso+=f*kel*dz;Qsi+=f*kelI*dz;p0+=gm*dz;z+=dz}
+  q=ps?Math.min(ps[2]*p0,ps[3]):9*sb;kurva.push([Qso/1000,z])}
+ const plug=q*PI*D*D/4,unp=q*PI/4*(D*D-Di*Di)+Qsi;return{z,p0,Qs:Qso,q,plug,unp,Qp:Math.min(plug,unp),Qu:Qso+Math.min(plug,unp),mode:plug<=unp?"tersumbat (plugged)":"tidak tersumbat (unplugged)",kurva}}
+function rankine(q,lap){let s=q,z=0,Pa=0,M=0;const br=[];for(const[tb,gm,c,ph]of lap){const Ka=Math.tan(rad(45-ph/2))**2,k=2*c*Math.sqrt(Ka),s2=s+gm*tb,a=Ka*s-k,b=Ka*s2-k,n=400,dz=tb/n;for(let i=0;i<n;i++){const p=Math.max(0,a+(b-a)*(i+.5)/n);Pa+=p*dz;M+=p*dz*(z+(i+.5)*dz)}br.push([z,z+tb,Ka,s,s2,a,b]);s=s2;z+=tb}return{Pa,zt:Pa?M/Pa:0,br,H:z}}
+function vesic(ph){const p=rad(ph),Nq=Math.exp(PI*Math.tan(p))*Math.tan(PI/4+p/2)**2;return{Nq,Nc:ph<1e-6?5.14:(Nq-1)/Math.tan(p),Ng:2*(Nq+1)*Math.tan(p)}}
+function TvU(U){return U<=60?PI/4*(U/100)**2:1.781-.933*Math.log10(100-U)}
+function DAF(cara,W){W=Math.max(3,W);const i=W<=100?0:W<=300?1:W<=1000?2:W<=2500?3:4,r=Math.sqrt(100/W);
+ return{"DNV, lepas pantai":[1+.25*r,1.25,1.2,1.15,1.1][i],"DNV, perairan terlindung":[1.07+.05*r,1.12,1.1,1.08,1.05][i],"DNV, di darat":[1.1,1.05,1.05,1.03,1.03][i],"API, lepas pantai (2,0)":2,"API, loadout (1,5)":1.5}[cara]}
+const SATUAN={Panjang:{m:1,cm:.01,mm:.001,km:1000,"inci":.0254,"feet":.3048,"mil laut":1852},Gaya:{kN:1,N:.001,"MN":1000,"kip":4.4482216,"lbf":.0044482216,"ton-gaya":9.80665},"Beban garis":{"kN/m":1,"kip/ft":14.593903,"ton/m":9.80665,"lbf/ft":.014593903},"Tekanan / tegangan":{kPa:1,MPa:1000,"kN/cm²":10000,psf:.04788026,psi:6.894757,ksi:6894.757,"ton/m²":9.80665,bar:100},Kecepatan:{"m/s":1,"km/jam":1/3.6,knot:.5144444,"ft/s":.3048,"mil/jam":.44704},Massa:{ton:1,kg:.001,"lb":.00045359237},Momen:{"kN·m":1,"kip·ft":1.3558179,"kip·inci":.11298483,"ton·m":9.80665}};
+
+// ---------- gambar ----------
+const es=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function svg(w,h,isi,al){return`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${es(al)}">${isi}</svg>`}
+function grafik(seri,o){const W=640,H=o.h||310,l=82,r=22,t=16,b=58;let xs=[],ys=[];seri.forEach(s=>s.d.forEach(p=>{xs.push(p[0]);ys.push(p[1])}));let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);if(o.nol){y0=Math.min(0,y0);x0=Math.min(0,x0)}if(x1===x0)x1=x0+1;if(y1===y0)y1=y0+1;
+ const langkah=(a,c)=>{const q=(c-a)/5,e=10**Math.floor(Math.log10(q)),m=q/e;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*e},dx=o.dx||langkah(x0,x1),dy=langkah(y0,y1);x1=Math.ceil(x1/dx-1e-9)*dx;x0=Math.floor(x0/dx+1e-9)*dx;y0=Math.floor(y0/dy+1e-9)*dy;y1=Math.ceil(y1/dy-1e-9)*dy;
+ const X=x=>l+(x-x0)/(x1-x0)*(W-l-r),Y=y=>o.balik?t+(y-y0)/(y1-y0)*(H-t-b):H-b-(y-y0)/(y1-y0)*(H-t-b),ds=q=>Math.max(0,-Math.floor(Math.log10(q)+1e-9));let s="";
+ for(let x=x0;x<=x1+dx/2;x+=dx)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${t}" y2="${H-b}" stroke="var(--garis)"/><text x="${X(x)}" y="${H-b+21}" text-anchor="middle">${fmt(x,ds(dx))}</text>`;
+ for(let y=y0;y<=y1+dy/2;y+=dy)s+=`<line x1="${l}" x2="${W-r}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--garis)"/><text x="${l-7}" y="${Y(y)+6}" text-anchor="end">${fmt(y,ds(dy))}</text>`;
+ s+=`<text x="${(l+W-r)/2}" y="${H-8}" text-anchor="middle">${es(o.x)}</text><text transform="translate(18 ${(t+H-b)/2}) rotate(-90)" text-anchor="middle">${es(o.y)}</text>`;
+ let lx=l+10;seri.forEach(q=>{s+=q.titik?q.d.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4.5" fill="${q.w}"/>`).join(""):`<polyline fill="none" stroke="${q.w}" stroke-width="${q.t||2}" ${q.p?`stroke-dasharray="${q.p}"`:""} points="${q.d.map(p=>X(p[0]).toFixed(1)+","+Y(p[1]).toFixed(1)).join(" ")}"/>`});
+ if(seri.length>1){let kiri="";seri.forEach(q=>{kiri+=q.titik?`<circle cx="${lx+9}" cy="11" r="4.5" fill="${q.w}"/>`:`<line x1="${lx}" x2="${lx+20}" y1="11" y2="11" stroke="${q.w}" stroke-width="2.5" ${q.p?`stroke-dasharray="${q.p}"`:""}/>`;kiri+=`<text x="${lx+26}" y="17">${es(q.n)}</text>`;lx+=50+q.n.length*9.2});return svg(W,H+24,`${kiri}<g transform="translate(0 20)">${s}</g>`,o.al)}
+ return svg(W,H,s,o.al)}
+const A1="var(--aksen)",IK="var(--ink)",L2="var(--ink2)";
+
+// ---------- daftar kalkulator ----------
+const pos={pos:1};
+const KALK=[
+{id:"gelombang",grup:"Gelombang",nama:"Gelombang linier",ket:"Panjang gelombang, kecepatan, dan gerak partikel dari teori Airy.",contoh:"H 2 m, T 8 s, kedalaman 10 m",
+ input:[["H","Tinggi gelombang H","m",2,pos],["T","Periode T","s",8,pos],["d","Kedalaman d","m",10,pos],["z","Elevasi yang ditinjau z","m",0,{tip:"0 = muka air tenang, negatif = di bawahnya"}],["rho","Massa jenis air","kg/m³",1025,pos]],
+ hitung(v){if(v.z>0||v.z<-v.d)throw Error("Elevasi z harus di antara −d dan 0.");const s=gel(v.T,v.d),L0=g*v.T**2/(2*PI),dl=v.d/s.L,kelas=dl>.5?"laut dalam":dl<.05?"laut dangkal":"transisi",r=rasioKin(s.k,v.d,v.d+v.z),u=v.H/2*s.w*r,a=u*s.w,Cg0=L0/v.T/2,Ks=Math.sqrt(Cg0/s.Cg),E=v.rho*g*v.H**2/8,w=[];
+  if(v.H>.78*v.d)w.push(`Gelombang sudah pecah: H lebih besar dari 0,78d = ${fmt(.78*v.d,2)} m.`);if(v.H/s.L>.142*Math.tanh(s.k*v.d))w.push("Terlalu curam: H/L melewati batas Miche 0,142·tanh(kd).");else if(v.H/s.L>.03)w.push("H/L lebih dari 0,03. Teori linier mulai meleset; untuk desain akhir pakai Stokes orde 5 atau stream function.");
+  const W=640,Hh=230,y0=80,sk=Math.min(26,40/v.H*2),bed=195;let p=[];for(let i=0;i<=120;i++)p.push((i/120*W).toFixed(1)+","+(y0-Math.cos(i/120*4*PI)*Math.min(34,sk*v.H/2)).toFixed(1));
+  const gb=svg(W,Hh,`<polygon points="0,${bed} ${p.join(" ")} ${W},${bed}" fill="var(--laut)"/><rect y="${bed}" width="${W}" height="35" fill="var(--darat)"/><polyline points="${p.join(" ")}" fill="none" stroke="${IK}" stroke-width="2"/><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" stroke="${L2}" stroke-dasharray="5 5"/><line x1="320" x2="640" y1="24" y2="24" stroke="${A1}" stroke-width="2"/><text x="480" y="18" text-anchor="middle">L = ${fmt(s.L,1)} m</text><line x1="160" x2="160" y1="${y0}" y2="${bed}" stroke="${A1}" stroke-width="2"/><text x="170" y="150">d = ${fmt(v.d,1)} m</text><text x="470" y="${bed+23}">${kelas}, skema tidak berskala</text>`,"Skema profil gelombang");
+  return{gambar:gb,peringatan:w,hasil:[["Panjang gelombang L",s.L,"m",2,1],["Klasifikasi",kelas+` (d/L = ${fmt(dl,3)})`,""],["Bilangan gelombang k",s.k,"rad/m",5],["Kecepatan rambat C",s.C,"m/s",2],["Kecepatan grup Cg",s.Cg,"m/s",2],["Koefisien shoaling Ks dari laut dalam",Ks,"",4],["Kecepatan partikel maksimum di z",u,"m/s",3],["Percepatan partikel maksimum di z",a,"m/s²",3],["Energi per luas E",E/1000,"kJ/m²",3],["Daya gelombang",E*s.Cg/1000,"kW/m",2]],
+  langkah:[["Frekuensi sudut","ω = 2π/T",`2π/${fmt(v.T,2)} = ${fmt(s.w,4)} rad/s`],["Dispersi, diselesaikan dengan iterasi","ω² = g·k·tanh(kd)",`k = ${fmt(s.k,5)} rad/m`],["Panjang gelombang","L = 2π/k",`${fmt(s.L,2)} m; di laut dalam L₀ = 1,56T² = ${fmt(L0,2)} m`],["Kecepatan grup","n = ½[1 + 2kd/sinh 2kd]; Cg = nC",`n = ${fmt(s.n,4)}; Cg = ${fmt(s.Cg,3)} m/s`],["Kecepatan partikel","u = (H/2)·ω·cosh k(d+z)/sinh kd",`${fmt(u,3)} m/s`]]}}},
+
+{id:"gumbel",grup:"Gelombang",nama:"Periode ulang (Gumbel)",ket:"Tinggi gelombang rencana dari data maksimum tahunan.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["data","Hs maksimum tiap tahun (m)","","1,42 1,75 1,58 2,10 1,66 1,91 1,37 1,83 2,24 1,55",{teks:1,tip:"Satu angka per tahun, pisahkan dengan spasi atau baris baru."}],["R","Periode ulang R","tahun",50,pos]],
+ hitung(v){const a=daftarAngka(v.data);if(a.length<3||a.some(x=>!isFinite(x)))throw Error("Isi sedikitnya 3 angka yang valid.");if(v.R<=1)throw Error("Periode ulang harus lebih dari 1 tahun.");const n=a.length,y=[];for(let i=1;i<=n;i++)y.push(-Math.log(-Math.log(i/(n+1))));const Yn=rata(y),Sn=sd(y,0),m=rata(a),s=sd(a,1),h=R=>{const yr=-Math.log(-Math.log(1-1/R));return m+(yr-Yn)/Sn*s},yR=-Math.log(-Math.log(1-1/v.R)),K=(yR-Yn)/Sn,w=[];
+  if(n<20)w.push(`Data hanya ${n} tahun. Ekstrapolasi ke ${fmt(v.R,0)} tahun sangat tidak pasti; sebutkan ini di laporan.`);
+  const u=[...a].sort((p,q)=>p-q),gx=[];for(let q=Math.min(y[0],-1);q<=Math.max(yR,3)+.3;q+=.1)gx.push([q,m+(q-Yn)/Sn*s]);
+  return{peringatan:w,gambar:grafik([{n:"Garis Gumbel",d:gx,w:IK},{n:"Data",d:u.map((x,i)=>[y[i],x]),w:"var(--laut2)",titik:1},{n:"Rencana",d:[[yR,h(v.R)]],w:A1,titik:1}],{x:"Variabel reduksi y",y:"Hs (m)",al:"Grafik Gumbel"}),
+  hasil:[[`Hs periode ulang ${fmt(v.R,0)} tahun`,h(v.R),"m",3,1],["Rata-rata",m,"m",3],["Simpangan baku s (n − 1)",s,"m",3],["Yn / Sn",fmt(Yn,4)+" / "+fmt(Sn,4),""],["Faktor frekuensi K",K,"",3],...[2,5,10,25,50,100].map(R=>[`Hs ${R} tahun`,h(R),"m",3])],
+  langkah:[["Variabel reduksi","y = −ln[−ln(1 − 1/R)]",`y = ${fmt(yR,4)}`],["Faktor frekuensi","K = (y − Yn)/Sn",`(${fmt(yR,4)} − ${fmt(Yn,4)})/${fmt(Sn,4)} = ${fmt(K,3)}`],["Gelombang rencana","H = H̄ + K·s",`${fmt(m,3)} + ${fmt(K,3)} × ${fmt(s,3)} = ${fmt(h(v.R),3)} m`]]}}},
+
+{id:"breakwater",grup:"Gelombang",nama:"Breakwater batu",ket:"Dari gelombang laut dalam sampai berat armor (Hudson) dan elevasi mercu.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["H0","Hs rencana di titik data","m",2,pos],["T","Periode puncak Tp","s",7,pos],["h0","Kedalaman titik data","m",50,pos],["a0","Sudut datang terhadap normal pantai","°",20,{tip:"0 = tegak lurus pantai"}],["za","Dasar laut di struktur, paling dangkal","m MSL",-2.5],["zb","Dasar laut di struktur, paling dalam","m MSL",-3],["lws","LWS","m MSL",-0.8],["mhwl","MHWL","m MSL",0.5],["dwl","DWL (muka air rencana)","m MSL",1.2],["kb","Indeks pecah Hb/h","",.78,pos],["rr","Massa jenis batu","t/m³",2.65,pos],["rw","Massa jenis air laut","t/m³",1.025,pos],["K1","KD batang","",2,pos],["K2","KD kepala","",1.5,pos],["cot","Kemiringan cot θ","",2,pos],["n","Jumlah lapis armor","",2,pos],["kd","Koefisien lapis kΔ","",1,pos],["bw","Pembulatan berat ke atas","t",.5,{tip:"0 = tidak dibulatkan"}],["ru","Runup Ru/H","",1.5,pos],["jg","Tinggi jagaan","m",.3],["bz","Pembulatan mercu ke atas","m",.25,{tip:"0 = tidak dibulatkan"}]],
+ hitung(v){if(Math.abs(v.a0)>=90)throw Error("Sudut datang harus kurang dari 90°. Di atas itu gelombang tidak menuju pantai.");if(v.zb>v.za)throw Error("Dasar paling dalam harus lebih rendah dari dasar paling dangkal.");if(v.h0<=Math.max(v.dwl,v.mhwl,v.lws,0)-v.zb)throw Error("Kedalaman titik data harus lebih besar dari kedalaman air di struktur.");if(v.rr<=v.rw)throw Error("Massa jenis batu harus lebih besar dari air.");
+  const b=gelRencana(v.H0,v.T,v.h0,v.a0,[["LWS",v.lws],["MSL",0],["MHWL",v.mhwl],["DWL",v.dwl]],v.za,v.zb,v.kb),c=gelRencana(v.H0,v.T,v.h0,v.a0,[["DWL",v.dwl]],v.za,v.zb,v.kb),Sr=v.rr/v.rw,W=K=>v.rr*b.H**3/(K*(Sr-1)**3*v.cot),W1=W(v.K1),W2=W(v.K2),P1=naik(W1,v.bw),P2=naik(W2,v.bw),D1=(P1/v.rr)**(1/3),D2=(P2/v.rr)**(1/3),B=3*v.kd*D2,zr=v.dwl+v.ru*c.H+v.jg,zc=naik(zr,v.bz),hh=zc-v.zb,Lb=B+2*v.cot*hh,w=[];
+  if(v.H0>.142*b.t.s0.L)w.push("Hs di titik data terlalu curam untuk periodenya.");w.push("SPM 1984 menyarankan H1/10 (≈ 1,27Hs) di rumus Hudson. Hitungan ini memakai Hs yang kamu isi; sebutkan pilihanmu di laporan.");
+  const S=Math.min(560/Lb,150/hh),X=x=>320+x*S,Y=z=>190-(z-v.zb)*S,t1=v.n*v.kd*D1,xt=B/2,xb=Lb/2,ti=t1*Math.sqrt(1+v.cot**2),bi=Math.max(.05,xt-(ti-v.cot*t1)),zi=zc-t1,xi=bi+v.cot*(zi-v.zb);
+  const gb=svg(640,225,`<rect x="0" y="${Y(v.dwl)}" width="640" height="${190-Y(v.dwl)}" fill="var(--laut)"/><polygon points="${X(-xb)},190 ${X(-xt)},${Y(zc)} ${X(xt)},${Y(zc)} ${X(xb)},190" fill="var(--darat)" stroke="${IK}" stroke-width="2"/>${zi>v.zb?`<polygon points="${X(-xi)},190 ${X(-bi)},${Y(zi)} ${X(bi)},${Y(zi)} ${X(xi)},190" fill="var(--bg)" stroke="${IK}"/><text x="320" y="${(Y(zi)+190)/2+5}" text-anchor="middle">core</text>`:""}<line x1="0" x2="640" y1="190" y2="190" stroke="${IK}" stroke-width="2"/><text x="8" y="${Y(v.dwl)-6}">DWL +${fmt(v.dwl,2)} m</text><text x="320" y="${Y(zc)-8}" text-anchor="middle">mercu +${fmt(zc,2)} m, lebar ${fmt(B,2)} m</text><text x="8" y="212">dasar ${fmt(v.zb,2)} m</text><text x="632" y="212" text-anchor="end">lebar dasar ${fmt(Lb,1)} m</text>`,"Potongan melintang breakwater");
+  return{gambar:gb,peringatan:w,hasil:[["Gelombang rencana Hd",b.H,"m",3,1],["Berat armor batang W50",W1,"t",3,1],["Berat armor kepala W50",W2,"t",3,1],["Elevasi mercu dipakai",zc,"m MSL",2,1],["Berat dipakai batang / kepala",fmt(P1,2)+" / "+fmt(P2,2),"t"],["Dn50 batang / kepala",fmt(D1,3)+" / "+fmt(D2,3),"m"],["Tebal armor batang / kepala",fmt(t1,2)+" / "+fmt(v.n*v.kd*D2,2),"m"],["Lebar mercu minimum",B,"m",2],["Mercu yang diperlukan",zr,"m MSL",3],["Kondisi penentu Hd",`${b.nama}, h = ${fmt(b.h,3)} m`,""],["Luas potongan kotor",(B+Lb)/2*hh,"m²",1]],
+  langkah:[["Shoaling dan refraksi di kedalaman penentu","Ks = √(Cg₀/Cg); sin α = (C/C₀)·sin α₀; Kr = √(cos α₀/cos α)",`Ks = ${fmt(b.t.Ks,4)}; α = ${fmt(b.t.a,3)}°; Kr = ${fmt(b.t.Kr,4)}`],["Gelombang di lokasi, dibatasi pecah","Hd = min(H₀·Ks·Kr ; Kb·h)",`min(${fmt(b.t.H,3)} ; ${fmt(v.kb*b.h,3)}) = ${fmt(b.H,3)} m`],["Berat armor (Hudson)","W = ρr·H³/[KD·(Sr − 1)³·cot θ]",`Sr = ${fmt(Sr,4)}; batang ${fmt(W1,3)} t; kepala ${fmt(W2,3)} t`],["Ukuran dan tebal","Dn50 = (W/ρr)^⅓; t = n·kΔ·Dn50; B = 3·kΔ·Dn50",`Dn50 ${fmt(D1,3)} m; t ${fmt(t1,3)} m; B ${fmt(B,3)} m`],["Mercu","DWL + Ru + jagaan",`${fmt(v.dwl,3)} + ${fmt(v.ru,2)} × ${fmt(c.H,3)} + ${fmt(v.jg,2)} = ${fmt(zr,3)} m`]],
+  catatan:"Hitung satu arah gelombang tiap kali, lalu ambil Hd terbesar dari semua arah. Overtopping, stabilitas toe, dan filter belum dihitung."}}},
+
+{id:"kedalaman",grup:"Anjungan",nama:"Kedalaman dan elevasi deck",ket:"Kedalaman desain, puncak gelombang, dan celah udara di bawah deck.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["d","Kedalaman di MSL","m",50,pos],["hat","HAT di atas MSL","m",0.9],["lat","LAT di bawah MSL (angka positif)","m",0.8],["so","Storm surge 1 tahun","m",0.4],["ss","Storm surge 100 tahun","m",0.7],["sub","Reservoir subsidence","m",0.5],["tp","Toleransi kedalaman (+)","m",0.5],["tm","Toleransi kedalaman (−)","m",0.5],["H","Hmax 100 tahun","m",11,pos],["rc","Rasio puncak gelombang η/H","",0.6,{pos:1,tip:"0,5 untuk teori linier. Gelombang Stokes lebih tinggi; ambil dari keluaran SACS."}],["dk","Elevasi dasar balok deck terendah","m MSL",11.5],["ag","Celah udara minimum","m",1.5]],
+ hitung(v){const m=v.d+v.hat+v.sub+v.tp,op=m+v.so,st=m+v.ss,mn=v.d-v.lat-v.tm,e=v.rc*v.H,pc=st-v.d+e,ag=v.dk-pc,ok=ag>=v.ag,lo=-v.d,hi=Math.max(v.dk,pc)+3,Y=z=>14+(hi-z)/(hi-lo)*240,pr=[];
+  const gb=svg(640,290,`<rect y="${Y(0)}" width="640" height="${Y(lo)-Y(0)}" fill="var(--laut)"/><rect y="${Y(lo)}" width="640" height="36" fill="var(--darat)"/>${[-1,1].map(q=>`<line x1="${320+q*34}" y1="${Y(v.dk)}" x2="${320+q*64}" y2="${Y(lo)}" stroke="${IK}" stroke-width="5"/>`).join("")}<rect x="250" y="${Y(v.dk)-12}" width="140" height="12" fill="${IK}"/><line x1="30" x2="610" y1="${Y(pc)}" y2="${Y(pc)}" stroke="${A1}" stroke-width="2" stroke-dasharray="7 5"/><text x="30" y="${Y(pc)+16}">puncak gelombang +${fmt(pc,2)} m</text><text x="400" y="${Y(v.dk)-3}">dasar deck +${fmt(v.dk,2)} m</text><text x="30" y="${Y(0)+18}">MSL</text><text x="30" y="${Y(lo)+22}">dasar laut −${fmt(v.d,2)} m</text>`,"Elevasi anjungan");
+  if(v.rc<=.5)pr.push("Rasio 0,5 berasal dari teori linier dan meremehkan puncak gelombang badai.");if(!ok)pr.push(`Celah udara kurang ${fmt(v.ag-ag,2)} m. Naikkan deck.`);
+  return{gambar:gb,peringatan:pr,hasil:[["Kedalaman maksimum, operasi",op,"m",2,1],["Kedalaman maksimum, badai",st,"m",2,1],["Kedalaman minimum",mn,"m",2,1],["Elevasi puncak gelombang badai",pc,"m MSL",2],["Celah udara",ag,"m",2,0,ok],["Dasar deck minimum",pc+v.ag,"m MSL",2]],
+  langkah:[["Kedalaman maksimum","d + HAT + surge + subsidence + toleransi",`badai: ${fmt(v.d,2)} + ${fmt(v.hat,2)} + ${fmt(v.ss,2)} + ${fmt(v.sub,2)} + ${fmt(v.tp,2)} = ${fmt(st,2)} m`],["Kedalaman minimum","d − LAT − toleransi",`${fmt(v.d,2)} − ${fmt(v.lat,2)} − ${fmt(v.tm,2)} = ${fmt(mn,2)} m`],["Puncak gelombang","(dmaks − d) + η",`${fmt(st-v.d,2)} + ${fmt(v.rc,2)} × ${fmt(v.H,2)} = ${fmt(pc,2)} m`]]}}},
+
+{id:"morison",grup:"Anjungan",nama:"Gaya gelombang (Morison)",ket:"Gaya dan momen pada satu tiang tegak akibat gelombang dan arus.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["H","Tinggi gelombang H","m",4,pos],["T","Periode T","s",9,{pos:1,tip:"Dengan arus searah, isi periode semu Tapp."}],["d","Kedalaman d","m",30,pos],["D","Diameter tiang","m",1,pos],["mg","Tebal marine growth","mm",50],["Cd","Cd","",1.05,{pos:1,tip:"API: halus 0,65; kasar 1,05"}],["Cm","Cm","",1.2,{pos:1,tip:"API: halus 1,6; kasar 1,2"}],["Us","Arus di permukaan","m/s",0],["Ub","Arus di dasar","m/s",0],["kin","Faktor kinematik gelombang","",1,pos],["blk","Faktor blockage arus","",1,pos],["rho","Massa jenis air","kg/m³",1025,pos]],
+ hitung(v){if(v.mg<0)throw Error("Marine growth tidak boleh negatif.");const m=morison(v),w=[],dl=m.D/m.W.L;if(dl>.2)w.push(`D/L = ${fmt(dl,3)} lebih dari 0,2. Morison tidak berlaku; pakai teori difraksi.`);if(v.H>.78*v.d)w.push("Gelombang sudah pecah di kedalaman ini.");if(v.H/m.W.L>.03)w.push("Gelombang curam. Teori linier meremehkan gaya di puncak; pakai hasil ini untuk cek kasar, bukan desain akhir.");if((v.Us||v.Ub)&&v.kin===1)w.push("Ada arus: pastikan T sudah berupa periode semu dan faktor kinematik serta blockage sudah diisi.");
+  return{peringatan:w,gambar:grafik([{n:"Total",d:m.kurva.map(p=>[p[0],p[1]]),w:A1,t:3},{n:"Seret",d:m.kurva.map(p=>[p[0],p[2]]),w:IK,p:"7 5"},{n:"Inersia",d:m.kurva.map(p=>[p[0],p[3]]),w:L2,p:"2 4"}],{x:"Fase gelombang (°), 0 = puncak di tiang",y:"Gaya (kN)",dx:60,al:"Gaya terhadap fase"}),
+  hasil:[["Gaya maksimum",Math.abs(m.mF.F)/1000,"kN",2,1],["Momen maksimum terhadap dasar",Math.abs(m.mM.M)/1000,"kN·m",1,1],["Fase saat gaya maksimum",m.mF.f,"°",1],["Seret maksimum",m.FD/1000,"kN",2],["Inersia maksimum",m.FI/1000,"kN",2],["Diameter efektif",m.D,"m",3],["Kecepatan maksimum di permukaan",m.um,"m/s",3],["Bilangan Keulegan–Carpenter",m.KC,"",1],["Panjang gelombang",m.W.L,"m",2],["D/L",dl,"",4]],
+  langkah:[["Diameter efektif","D = Dc + 2t",`${fmt(v.D,3)} + 2 × ${fmt(v.mg/1000,3)} = ${fmt(m.D,3)} m`],["Gaya per meter","f = ½ρCd·D·u|u| + ρCm·(πD²/4)·u̇","u = kecepatan gelombang + arus"],["Integrasi dari dasar sampai muka air tenang","F = ∫ f dz; M = ∫ f·s dz","200 lapis, fase diperiksa tiap 0,5°"],["Hasil terbesar","seret dan inersia berbeda fase 90°",`${fmt(m.FD/1000,2)} dan ${fmt(m.FI/1000,2)} kN tidak dijumlah langsung; total ${fmt(Math.abs(m.mF.F)/1000,2)} kN`]],catatan:"Gaya di zona puncak, di atas muka air tenang, belum dihitung. Hasil SACS bisa sedikit lebih besar."}}},
+
+{id:"angin",grup:"Anjungan",nama:"Beban angin API",ket:"Kecepatan angin pada elevasi deck dan gaya pada bidang tangkap.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["U","Angin rata-rata 1 jam di 10 m","m/s",20,pos],["z","Elevasi bidang","m",15,pos],["t","Durasi rata-rata","s",60,{pos:1,tip:"3 s untuk elemen lokal, 60 s untuk beban global deck, 3600 s untuk rata-rata 1 jam"}],["A","Luas proyeksi","m²",200,pos],["Cs","Koefisien bentuk Cs","",1,{pos:1,tip:"API: balok dan dinding 1,5; silinder 0,5; proyeksi keseluruhan 1,0"}],["rho","Massa jenis udara","kg/m³",1.225,pos]],
+ hitung(v){if(v.t>3600)throw Error("Durasi paling lama 3600 s.");const a=anginAPI(v.U,v.z,v.t),F=u=>.5*v.rho*u*u*v.Cs*v.A/1000,d=[],e=[];for(let z=5;z<=Math.max(40,v.z*1.3);z+=1){const q=anginAPI(v.U,z,v.t);d.push([q.u,z]);e.push([q.U,z])}
+  return{gambar:grafik([{n:`Durasi ${fmt(v.t,0)} s`,d,w:A1,t:3},{n:"1 jam",d:e,w:IK,p:"7 5"}],{x:"Kecepatan (m/s)",y:"Elevasi (m)",al:"Profil angin"}),peringatan:v.z<5?["Elevasi sangat rendah; rumus profil kurang teliti di sini."]:[],
+  hasil:[[`Gaya angin, durasi ${fmt(v.t,0)} s`,F(a.u),"kN",1,1],["Kecepatan rencana",a.u,"m/s",2,1],["Kecepatan 1 jam di elevasi",a.U,"m/s",2],["Gaya bila memakai rata-rata 1 jam",F(a.U),"kN",1],["Tekanan angin",.5*v.rho*a.u**2*v.Cs/1000,"kPa",3],["Intensitas turbulensi",a.I,"",4]],
+  langkah:[["Koefisien profil","C = 0,0573·√(1 + 0,15U₀)",fmt(a.C,4)],["Kecepatan di elevasi z","U(z) = U₀[1 + C·ln(z/10)]",`${fmt(a.U,3)} m/s`],["Turbulensi","Iu = 0,06(1 + 0,043U₀)(z/10)^−0,22",fmt(a.I,4)],["Koreksi durasi","u = U(z)[1 − 0,41·Iu·ln(t/3600)]",`${fmt(a.u,3)} m/s`],["Gaya","F = ½ρu²·Cs·A",`½ × ${fmt(v.rho,3)} × ${fmt(a.u,2)}² × ${fmt(v.Cs,2)} × ${fmt(v.A,1)} = ${fmt(F(a.u),1)} kN`]]}}},
+
+{id:"tubular",grup:"Anjungan",nama:"UC member tubular",ket:"Cek tangan member pipa menurut API RP 2A-WSD: aksial, lentur, dan geser.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["D","Diameter luar","cm",60,pos],["t","Tebal dinding","cm",2,pos],["kor","Korosi","cm",0,{tip:"Splash zone 0,3175 cm. Mengurangi tebal dan diameter luar."}],["L","Panjang member","m",16,pos],["K","Faktor panjang K","",.9,{pos:1,tip:"X-brace 0,9; diagonal utama 0,8; horizontal sekunder 0,7; kaki 1,0"}],["Fy","Tegangan leleh","MPa",345,pos],["jenis","Gaya aksial","","Tekan",{opsi:["Tekan","Tarik"]}],["P","Besar gaya aksial","kN",1500],["M","Momen lentur resultan","kN·m",250],["V","Gaya geser","kN",80],["Cm","Faktor Cm","",.85,pos],["kond","Kondisi","","Operasi",{opsi:["Operasi","Badai (izin × 1,333)"]}]],
+ hitung(v){if([v.P,v.M,v.V,v.kor].some(x=>x<0))throw Error("Gaya, momen, dan korosi diisi sebagai angka positif.");const r=tubular({...v,am:v.kond==="Operasi"?1:4/3}),w=[];if(r.dt>60)w.push(`D/t = ${fmt(r.dt,1)} lebih dari 60: tekuk lokal ikut mengurangi kapasitas.`);if(r.s>200&&v.jenis==="Tekan")w.push("Kelangsingan KL/r lebih dari 200, terlalu langsing untuk batang tekan.");
+  return{peringatan:w,hasil:[["Unity check aksial + lentur",r.uc,"",3,1,r.uc<=1],["Unity check geser",r.ucv,"",3,0,r.ucv<=1],["Tegangan aksial fa",r.fa,"MPa",1],[v.jenis==="Tekan"?"Izin tekan Fa":"Izin tarik Ft",v.jenis==="Tekan"?r.Fa:.6*v.Fy*(v.kond==="Operasi"?1:4/3),"MPa",1],["Tegangan lentur fb",r.fb,"MPa",1],["Izin lentur Fb",r.Fb,"MPa",1],["KL/r",r.s,"",1],["D/t",r.dt,"",1],["Luas penampang",r.A/100,"cm²",1],["Modulus penampang",r.S/1000,"cm³",0],["Berat di udara",r.A/1e6*7850,"kg/m",1]],
+  langkah:[["Penampang","A = π(D² − d²)/4; r = √(I/A)",`A = ${fmt(r.A/100,1)} cm²; r = ${fmt(r.r/10,2)} cm`],["Batas kelangsingan","Cc = √(2π²E/Fy)",`${fmt(r.Cc,1)}; KL/r = ${fmt(r.s,1)}`],["Tegangan izin tekan",r.s<r.Cc?"Fa = [1 − (KL/r)²/2Cc²]·Fy/[5/3 + 3(KL/r)/8Cc − (KL/r)³/8Cc³]":"Fa = 12π²E/[23(KL/r)²]",`${fmt(r.Fa,1)} MPa`],["Tegangan izin lentur","tergantung D/t terhadap 10 340/Fy dan 20 680/Fy",`${fmt(r.Fb,1)} MPa`],["Gabungan yang menentukan",r.rumus,fmt(r.uc,3)]],catatan:"Tekanan hidrostatik, punching di joint, dan momen puntir belum termasuk."}}},
+
+{id:"cekhasil",grup:"Anjungan",nama:"Cek hasil analisis",ket:"Bandingkan hasil in-place dengan batas izin.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["kond","Kondisi","","Badai",{opsi:["Operasi","Badai"]}],["um","UC member terbesar","",0.88],["uj","UC joint terbesar","",0.79],["up","UC pile terbesar","",0.72],["sf","Faktor keamanan aksial pile","",1.7],["D","Diameter pile","cm",120,pos],["tn","Tanah permukaan","","Lempung",{opsi:["Lempung","Pasir"]}],["ym","Perpindahan pile di mudline","cm",9.5],["hj","Tinggi jacket","m",55,pos],["yj","Perpindahan jacket","cm",14]],
+ hitung(v){const bs=v.kond==="Operasi"?2:1.5,bm=Math.min(v.D/10,v.tn==="Lempung"?20:10),bj=v.hj*100/200,c=[["UC member",v.um,1,"≤"],["UC joint",v.uj,1,"≤"],["UC pile",v.up,1,"≤"],["SF aksial pile",v.sf,bs,"≥"],["Perpindahan mudline (cm)",v.ym,bm,"≤"],["Perpindahan jacket (cm)",v.yj,bj,"≤"]].map(x=>[...x,x[3]==="≤"?x[1]<=x[2]:x[1]>=x[2]]),n=c.filter(x=>!x[4]).length,w=[];if(!c[4][4])w.push("Mudline melewati batas. P-Delta wajib dihitung, dan perlu pile yang lebih kaku di bagian atas. Memperpanjang pile tidak menolong.");c.slice(0,3).forEach(x=>{if(x[4]&&x[1]>.95)w.push(`${x[0]} ${fmt(x[1],3)}: lolos, tetapi cadangannya tipis.`)});
+  return{peringatan:w,hasil:[["Kesimpulan",n?`${n} dari 6 belum memenuhi`:"Semua memenuhi","",0,1,!n],...c.map(x=>[`${x[0]}, batas ${x[3]} ${fmt(x[2],2)}`,x[1],"",3,0,x[4]])],langkah:[["Batas mudline",`min(D/10 ; ${v.tn==="Lempung"?"20 cm untuk lempung":"10 cm untuk pasir"})`,`${fmt(bm,2)} cm`],["Batas jacket","H/200",`${fmt(v.hj*100,0)}/200 = ${fmt(bj,2)} cm`],["Batas SF pile","operasi 2,0; badai 1,5",fmt(bs,1)]],catatan:"Batas ini sering dipakai di tugas anjungan. Ikuti kriteria di soal atau proyekmu."}}},
+
+{id:"pile",grup:"Geoteknik",nama:"Kapasitas aksial pile",ket:"Tahanan selimut dan ujung pile pipa terbuka dengan metode utama API.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["D","Diameter luar","m",1.2,pos],["t","Tebal dinding di ujung","mm",40,pos],["P","Beban tekan pile","kN",9000],["SF","SF minimum","",1.5,{pos:1,tip:"Operasi 2,0; badai 1,5"}],["lap","Lapisan tanah dari dasar laut ke bawah","",[["Lempung",10,6,10,25],["Lempung",20,8,40,90],["Pasir sedang / pasir-lanau padat",10,9.5,0,0],["Lempung",30,9,100,180]],{tabel:[["Jenis",["Lempung",...Object.keys(PASIR)]],["Tebal (m)"],["γ′ (kN/m³)"],["su atas (kPa)"],["su bawah (kPa)"]],baru:["Lempung",5,8,20,20],tip:"Baris terakhir berhenti di ujung pile. su hanya dipakai untuk lempung."}]],
+ hitung(v){v.lap.forEach((r,i)=>{if(!(r[1]>0&&r[2]>0))throw Error(`Lapisan ${i+1}: tebal dan γ′ harus lebih dari 0.`);if(r[3]<0||r[4]<0)throw Error(`Lapisan ${i+1}: su tidak boleh negatif.`)});const r=kapasitasPile(v.D,v.t/1000,v.lap),sf=v.P>0?r.Qu/v.P:Infinity;
+  return{peringatan:[],gambar:grafik([{n:"Selimut",d:r.kurva,w:A1,t:3}],{x:"Tahanan selimut kumulatif (MN)",y:"Kedalaman (m)",balik:1,nol:1,h:320,al:"Tahanan selimut terhadap kedalaman"}),
+  hasil:[["Kapasitas tekan ultimit",r.Qu/1000,"MN",2,1],["Faktor keamanan tekan",sf,"",2,1,sf>=v.SF],["Kapasitas tarik (selimut luar)",r.Qs/1000,"MN",2],["Tahanan ujung dipakai",r.Qp/1000,"MN",2],["Kondisi ujung",r.mode,""],["Tegangan efektif di ujung",r.p0,"kPa",1],["Penetrasi total",r.z,"m",1]],
+  langkah:[["Lempung","f = α·su; ψ = su/p′₀; α = 0,5ψ^−0,5 (ψ ≤ 1) atau 0,5ψ^−0,25, maksimum 1","dihitung tiap 0,1 m"],["Pasir","f = β·p′₀ dan q = Nq·p′₀, dengan batas atas tabel API","β 0,29–0,56 menurut kepadatan"],["Selimut luar","Qs = Σ f·πD·ΔL",`${fmt(r.Qs/1000,2)} MN`],["Ujung tersumbat atau tidak","min(q·πD²/4 ; q·A baja + gesekan dalam)",`min(${fmt(r.plug/1000,2)} ; ${fmt(r.unp/1000,2)}) MN`]],catatan:"Berat pile dan sumbat tanah, efek kelompok, gerusan, serta beban siklik belum dihitung. Pasir lepas tidak disediakan karena API tidak menganjurkan metode ini untuknya."}}},
+
+{id:"mudmat",grup:"Geoteknik",nama:"Daya dukung dangkal",ket:"Daya dukung pondasi dangkal dan mudmat dengan faktor Vesić.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["c","Kohesi c atau su","kPa",20],["ph","Sudut geser φ","°",0,{tip:"Lempung jenuh tanpa drainase: isi 0"}],["q","Tegangan efektif di dasar pondasi","kPa",0],["gm","γ′ di bawah pondasi","kN/m³",6],["B","Lebar B","m",4,pos],["L","Panjang L","m",6,{tip:"0 = pondasi menerus"}],["SF","Faktor keamanan","",3,pos]],
+ hitung(v){if(v.ph<0||v.ph>50)throw Error("φ harus 0 sampai 50°.");if(v.L&&v.L<v.B)throw Error("Panjang L harus sama dengan atau lebih besar dari B.");const N=vesic(v.ph),b=v.L?v.B/v.L:0,sc=1+b*N.Nq/N.Nc,sq=1+b*Math.tan(rad(v.ph)),sg=1-.4*b,a=v.c*N.Nc*sc,e=v.q*N.Nq*sq,f=.5*v.gm*v.B*N.Ng*sg,u=a+e+f;
+  return{peringatan:[],hasil:[["Daya dukung ultimit",u,"kPa",1,1],["Daya dukung izin",u/v.SF,"kPa",1,1],["Nc / Nq / Nγ",[N.Nc,N.Nq,N.Ng].map(x=>fmt(x,2)).join(" / "),""],["Faktor bentuk sc / sq / sγ",[sc,sq,sg].map(x=>fmt(x,3)).join(" / "),""],...(v.L?[["Beban izin vertikal",u/v.SF*v.B*v.L,"kN",0]]:[])],langkah:[["Rumus umum","q = c·Nc·sc + q′·Nq·sq + ½γ′B·Nγ·sγ",`${fmt(a,1)} + ${fmt(e,1)} + ${fmt(f,1)} = ${fmt(u,1)} kPa`],["Izin","q izin = q ultimit/SF",`${fmt(u/v.SF,1)} kPa`]],catatan:"Untuk beban vertikal di tengah pondasi. Beban miring, eksentris, dan faktor kedalaman belum dihitung."}}},
+
+{id:"rankine",grup:"Geoteknik",nama:"Tekanan tanah aktif",ket:"Tekanan Rankine pada dinding dengan tanah berlapis.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["q","Beban merata di permukaan","kPa",10],["lap","Lapisan dari atas ke bawah","",[[2,17,0,30],[3,18,5,22]],{tabel:[["Tebal (m)"],["γ (kN/m³)"],["c (kPa)"],["φ (°)"]],baru:[1,17,0,30],tip:"Di bawah muka air pakai γ′, lalu tambahkan tekanan air secara terpisah."}]],
+ hitung(v){v.lap.forEach((r,i)=>{if(!(r[0]>0&&r[1]>0)||r[2]<0||r[3]<0||r[3]>50)throw Error(`Lapisan ${i+1} tidak masuk akal.`)});const r=rankine(v.q,v.lap),d=[[0,0]];r.br.forEach(b=>d.push([b[5],b[0]],[b[6],b[1]]));d.push([0,r.H]);
+  return{peringatan:r.br.some(b=>b[5]<0)?["Ada tekanan negatif (retak tarik). Bagian itu dianggap nol dalam gaya total."]:[],gambar:grafik([{n:"σa",d,w:A1,t:3}],{x:"Tekanan aktif (kPa)",y:"Kedalaman (m)",balik:1,nol:1,al:"Diagram tekanan tanah"}),hasil:[["Gaya aktif total",r.Pa,"kN/m",1,1],["Titik tangkap dari dasar",r.H-r.zt,"m",2,1],["Tinggi dinding",r.H,"m",2]],langkah:r.br.map((b,i)=>[`Lapisan ${i+1}, kedalaman ${fmt(b[0],2)}–${fmt(b[1],2)} m`,"σa = Ka·σ′v − 2c√Ka",`Ka = ${fmt(b[2],3)}; σ′v ${fmt(b[3],2)} → ${fmt(b[4],2)}; σa ${fmt(b[5],2)} → ${fmt(b[6],2)} kPa`])}}},
+
+{id:"konsolidasi",grup:"Geoteknik",nama:"Konsolidasi dan PVD",ket:"Besar penurunan dan lama tunggu, tanpa dan dengan PVD (Hansbo).",contoh:"angka contoh umum, bukan data proyek",
+ input:[["Cc","Indeks kompresi Cc","",.6,pos],["e0","Angka pori awal e₀","",1.5,pos],["H","Tebal lempung","m",12,pos],["s0","Tegangan efektif awal di tengah lapisan","kPa",40,pos],["ds","Tambahan tegangan","kPa",80,pos],["dr","Arah drainase","","Dua arah",{opsi:["Dua arah","Satu arah"]}],["cv","cv","m²/tahun",3,pos],["ch","ch","m²/tahun",4.5,pos],["U","Derajat konsolidasi","%",90,pos],["sp","Jarak PVD","m",1.2,pos],["po","Pola PVD","","Segitiga",{opsi:["Segitiga","Persegi"]}],["dw","Diameter ekuivalen PVD","m",.066,pos],["sm","Rasio zona gangguan ds/dw","",2,pos],["kk","Rasio kh/ks","",2,pos]],
+ hitung(v){if(v.U>=100)throw Error("Derajat konsolidasi harus kurang dari 100%.");const S=v.Cc*v.H/(1+v.e0)*Math.log10((v.s0+v.ds)/v.s0),Hd=v.dr==="Dua arah"?v.H/2:v.H,Tv=TvU(v.U),t=Tv*Hd**2/v.cv,De=v.sp*(v.po==="Segitiga"?1.05:1.13),n=De/v.dw;if(n<=v.sm)throw Error("Jarak PVD terlalu rapat terhadap diameternya.");const F=Math.log(n)-.75+(v.kk-1)*Math.log(v.sm),tp=De**2*F/(8*v.ch)*Math.log(1/(1-v.U/100));
+  return{peringatan:[],hasil:[["Waktu tunggu dengan PVD",tp*365,"hari",1,1],["Waktu tunggu tanpa PVD",t,"tahun",1,1],["Penurunan akhir",S,"m",2,1],[`Penurunan saat U = ${fmt(v.U,0)}%`,S*v.U/100,"m",2],["Tv",Tv,"",3],["De / n / F(n)",[fmt(De,3),fmt(n,1),fmt(F,2)].join(" / "),""]],langkah:[["Penurunan primer","Sc = Cc·H/(1 + e₀)·log[(σ′₀ + Δσ)/σ′₀]",`${fmt(S,3)} m`],["Tanpa PVD","t = Tv·Hdr²/cv",`${fmt(Tv,3)} × ${fmt(Hd,1)}²/${fmt(v.cv,2)} = ${fmt(t,1)} tahun`],["Faktor PVD","F = ln(n) − 0,75 + (kh/ks − 1)·ln(s)",fmt(F,3)],["Dengan PVD","t = De²·F/(8ch)·ln[1/(1 − U)]",`${fmt(tp,4)} tahun = ${fmt(tp*365,1)} hari`]],catatan:"Untuk lempung normally consolidated. Tahanan alir PVD dan aliran vertikal diabaikan."}}},
+
+{id:"lifting",grup:"Konstruksi",nama:"Lifting",ket:"Beban hook, gaya sling, dan beban titik angkat.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["NW","Berat bersih","t",500,pos],["fc","Faktor kontingensi","",1.05,pos],["rg","Berat rigging","t",15],["cara","DAF","","DNV, lepas pantai",{opsi:["DNV, lepas pantai","DNV, perairan terlindung","DNV, di darat","API, lepas pantai (2,0)","API, loadout (1,5)"]}],["po","Porsi beban di titik terberat","%",25,{pos:1,tip:"25 bila 4 titik dan titik berat tepat di tengah. Naikkan bila bergeser."}],["sk","Faktor skew load","",1.25,pos],["fk","Faktor konsekuensi titik angkat","",1.3,pos],["th","Sudut sling dari horizontal","°",60,pos]],
+ hitung(v){if(v.th>90)throw Error("Sudut sling paling besar 90°.");const G=v.NW*v.fc,S=G+v.rg,f=DAF(v.cara,S),Dh=S*f,V=G*f*v.po/100*v.sk,T=V/Math.sin(rad(v.th));
+  return{peringatan:v.th<45?["Sudut sling kurang dari 45° dari horizontal. Kriteria kuliah meminta minimal 45°."]:[],hasil:[["Beban hook dinamis DHL",Dh,"t",1,1],["Gaya sling terbesar",T,"t",1,1],["Beban desain padeye",T*v.fk,"t",1,1],["Berat kotor GW",G,"t",1],["Beban hook statis SHL",S,"t",1],["DAF",f,"",3],["Reaksi vertikal titik terberat",V,"t",1]],langkah:[["Berat kotor","GW = NW × kontingensi",`${fmt(G,1)} t`],["Beban hook","SHL = GW + rigging; DHL = SHL × DAF",`${fmt(S,1)} × ${fmt(f,3)} = ${fmt(Dh,1)} t`],["Titik angkat","V = GW·DAF·porsi·SKL",`${fmt(V,1)} t`],["Sling","T = V/sin θ",`${fmt(T,1)} t`]],catatan:"Untuk satu hook. Bandingkan DHL dengan kapasitas crane pada radius kerjanya."}}},
+
+{id:"tshd",grup:"Konstruksi",nama:"Produktivitas TSHD",ket:"Siklus kapal keruk, produksi harian, dan durasi pekerjaan.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["q","Kapasitas hopper","m³",4000,pos],["K","Faktor muat","",.8,pos],["E","Efisiensi kerja","",.75,pos],["j","Jam kerja per hari","jam",20,pos],["s","Jarak borrow area","km",15,pos],["v","Kecepatan rata-rata","km/jam",20,pos],["ti","Waktu isi hopper","jam",1.5,pos],["tb","Waktu buang dan manuver","jam",.7,pos],["n","Jumlah kapal","",1,pos],["V","Volume pekerjaan","m³",1000000,pos]],
+ hitung(v){const l=2*v.s/v.v,T=v.ti+l+v.tb,Q=v.q*v.K*v.j*v.E/T;return{peringatan:[],hasil:[["Produksi per kapal",Q,"m³/hari",0,1],["Durasi",Math.ceil(V_(v.V/(Q*v.n))),"hari",0,1],["Waktu siklus",T,"jam",3],["Produksi armada",Q*v.n,"m³/hari",0],["Durasi dalam minggu",Math.ceil(v.V/(Q*v.n)/7),"minggu",0],["Rit per hari per kapal",v.j*v.E/T,"",2]],langkah:[["Waktu siklus","T = isi + 2s/v + buang dan manuver",`${fmt(v.ti,2)} + ${fmt(l,3)} + ${fmt(v.tb,2)} = ${fmt(T,3)} jam`],["Produksi","Q = q·K·jam·E/T",`${fmt(Q,0)} m³/hari`],["Durasi","volume/(Q × jumlah kapal)",`${fmt(v.V/(Q*v.n),1)} hari, dibulatkan ke atas`]],catatan:"Untuk pump-ashore, ganti waktu buang dengan waktu sambung pipa dan pompa."}}},
+
+{id:"rab",grup:"Konstruksi",nama:"RAB bertingkat",ket:"Dari biaya langsung sampai nilai kontrak dengan PPN.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["B","Biaya langsung","juta Rp",10000,pos],["o","Overhead","%",10],["c","Contingency","%",5],["p","Profit","%",10],["t","PPN efektif","%",11]],
+ hitung(v){const a=v.B*(1+(v.o+v.c)/100),b=a*(1+v.p/100),c=b*(1+v.t/100);return{peringatan:[],hasil:[["Nilai kontrak",c,"juta Rp",1,1],["Setelah overhead dan contingency",a,"juta Rp",1],["Setelah profit",b,"juta Rp",1],["Besar PPN",c-b,"juta Rp",1],["Pengali total",c/v.B,"",4]],langkah:[["Overhead dan contingency","A = biaya langsung × (1 + OH + C)",fmt(a,1)],["Profit","B = A × (1 + profit)",fmt(b,1)],["PPN","B × (1 + PPN)",fmt(c,1)]]}}},
+
+{id:"beton",grup:"Konstruksi",nama:"Kuat tekan beton",ket:"Kuat tekan karakteristik dari hasil uji silinder.",contoh:"angka contoh umum, bukan data proyek",
+ input:[["data","Hasil uji satu per satu (MPa)","","",{teks:1,kosong:1,tip:"Opsional. Bila diisi, rata-rata dan simpangan baku dihitung dari sini."}],["X","Rata-rata","MPa",42,pos],["S","Simpangan baku","MPa",4],["K","Faktor K","",1.64,{pos:1,tip:"1,64 untuk 5% di bawah mutu; 2,33 untuk 1%"}],["fc","Mutu rencana f′c","MPa",35,pos]],
+ hitung(v){let X=v.X,S=v.S,n=0,a=[];if(String(v.data).trim()){a=daftarAngka(v.data);if(a.length<2||a.some(x=>!isFinite(x)))throw Error("Isi sedikitnya 2 hasil uji yang valid.");n=a.length;X=rata(a);S=sd(a,1)}const o=X-v.K*S,w=[];if(n&&n<30)w.push(`Hanya ${n} sampel. Simpangan bakunya belum mantap.`);const lo=a.filter(x=>x<v.fc).length;if(lo)w.push(`${lo} hasil uji di bawah f′c.`);
+  return{peringatan:w,hasil:[["Kuat tekan karakteristik",o,"MPa",2,1,o>=v.fc],["Rata-rata",X,"MPa",2],["Simpangan baku",S,"MPa",2],["Koefisien variasi",S/X*100,"%",1],["Cadangan terhadap f′c",o-v.fc,"MPa",2]],langkah:[["Karakteristik","X₀ = X̄ − K·S",`${fmt(X,2)} − ${fmt(v.K,2)} × ${fmt(S,2)} = ${fmt(o,2)} MPa`]]}}},
+
+{id:"konversi",grup:"Alat bantu",nama:"Konversi satuan",ket:"Satuan yang sering tertukar antara soal, SACS, dan laporan.",contoh:"1 kip/ft",
+ input:[["x","Nilai","",1],["u","Satuan asal","","Beban garis: kip/ft",{opsi:Object.entries(SATUAN).flatMap(([k,o])=>Object.keys(o).map(s=>k+": "+s))}]],
+ hitung(v){const[k,s]=v.u.split(": "),o=SATUAN[k],b=v.x*o[s];return{peringatan:[],hasil:Object.entries(o).filter(e=>e[0]!==s).map(([n,f],i)=>{const y=b/f,d=y===0?0:Math.min(8,Math.max(0,5-Math.floor(Math.log10(Math.abs(y)))-1));return[n,y,n,d,i===0?1:0]}),langkah:[]}}}
+];
+const KAPAN={gelombang:"Langkah pertama sebelum hitungan gelombang apa pun. Cocok untuk gelombang landai.",gumbel:"Saat perlu gelombang 50 atau 100 tahunan dari data yang lebih pendek.",breakwater:"Desain awal breakwater tumpukan batu dengan gelombang datang miring.",kedalaman:"Di awal desain, sebelum menetapkan elevasi deck dan memasukkan gelombang.",morison:"Untuk tiang yang kecil dibanding panjang gelombang (D/L kurang dari 0,2).",angin:"Untuk beban angin deck dan bangunan di atasnya.",tubular:"Mengecek tangan satu member dari listing, atau memperkirakan ukuran awal.",cekhasil:"Setelah run, untuk membandingkan hasil dengan semua batas sekaligus.",pile:"Memperkirakan penetrasi pile dan mengecek faktor keamanan dari program.",mudmat:"Untuk mudmat atau pondasi dangkal dengan beban tegak di tengah.",rankine:"Untuk dinding penahan tanah dan sheet pile yang bisa bergerak sedikit.",konsolidasi:"Untuk reklamasi atau timbunan di atas lempung lunak.",lifting:"Memperkirakan beban crane, sling, dan padeye.",tshd:"Menghitung durasi pengerukan atau urugan untuk jadwal.",rab:"Menaikkan biaya langsung menjadi nilai kontrak.",beton:"Mengevaluasi hasil uji silinder terhadap mutu rencana.",konversi:"Sebelum memasukkan data soal ke program."};
+const V_=x=>x-1e-9;
+function bacaNilai(k,mentah){const v={},salah=[];for(const[key,lab,,def,o={}]of k.input){let x=mentah[key]??def;if(o.tabel){v[key]=x.map(r=>r.map((c,i)=>o.tabel[i][1]?c:angka(c)));if(!x.length||v[key].some(r=>r.some(c=>typeof c==="number"&&!isFinite(c))))salah.push([key,`${lab}: ada sel yang kosong atau bukan angka.`])}else if(o.opsi||o.teks)v[key]=x;else{v[key]=angka(x);if(!isFinite(v[key]))salah.push([key,`${lab}: isi dengan angka.`]);else if(o.pos&&v[key]<=0)salah.push([key,`${lab}: harus lebih dari 0.`])}}return{v,salah}}
+</script>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),KUNCI="bekal-kelautan-kalkulator";let simpan={};try{simpan=JSON.parse(localStorage.getItem(KUNCI))||{}}catch(e){}
+let kini=null,akhir=null;const tulis=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(simpan))}catch(e){}};
+const klon=x=>JSON.parse(JSON.stringify(x)),teks=x=>typeof x==="number"?String(x).replace(".",","):x;
+const bawaan=k=>Object.fromEntries(k.input.map(([a,,,d])=>[a,klon(d)]));
+const nilai=()=>simpan[kini.id]||(simpan[kini.id]=bawaan(kini));
+{let h="",o="";for(const G of[...new Set(KALK.map(k=>k.grup))]){h+=`<h2>${G}</h2>`;o+=`<optgroup label="${G}">`;for(const k of KALK.filter(k=>k.grup===G)){h+=`<button type="button" data-id="${k.id}">${k.nama}</button>`;o+=`<option value="${k.id}">${k.nama}</option>`}o+="</optgroup>"}$("#daftar").innerHTML=h;$("#pilih").innerHTML=o}
+$("#daftar").onclick=e=>{const b=e.target.closest("button");if(b)location.hash=b.dataset.id};$("#pilih").onchange=e=>location.hash=e.target.value;
+
+function kolom([key,lab,sat,,o={}]){const x=nilai()[key],id="i-"+key,tip=o.tip?`<small id="t-${key}">${es(o.tip)}</small>`:"",ar=o.tip?`aria-describedby="t-${key}"`:"";
+ if(o.tabel)return`<div class="f lebar"><strong>${es(lab)}</strong>${tip}<div class="gulir"><table class="tbl" data-key="${key}"><thead><tr>${o.tabel.map(c=>`<th>${es(c[0])}</th>`).join("")}<th></th></tr></thead><tbody>${x.map((r,i)=>`<tr>${r.map((c,j)=>`<td>${o.tabel[j][1]?`<select data-r="${i}" data-c="${j}" aria-label="${es(o.tabel[j][0])} lapisan ${i+1}">${o.tabel[j][1].map(q=>`<option ${q===c?"selected":""}>${es(q)}</option>`).join("")}</select>`:`<input data-r="${i}" data-c="${j}" inputmode="decimal" aria-label="${es(o.tabel[j][0])} lapisan ${i+1}" value="${es(teks(c))}">`}</td>`).join("")}<td><button type="button" data-hapus="${i}" aria-label="Hapus lapisan ${i+1}" ${x.length<2?"disabled":""}>Hapus</button></td></tr>`).join("")}</tbody></table></div><div class="tbl"><button type="button" data-tambah="${key}">Tambah lapisan</button></div></div>`;
+ if(o.teks)return`<div class="f lebar"><label for="${id}">${es(lab)}</label><textarea id="${id}" data-key="${key}" rows="3" ${ar}>${es(x)}</textarea>${tip}</div>`;
+ if(o.opsi)return`<div class="f pilihan"><label for="${id}">${es(lab)}</label><select id="${id}" data-key="${key}" ${ar}>${o.opsi.map(q=>`<option ${q===x?"selected":""}>${es(q)}</option>`).join("")}</select>${tip}</div>`;
+ return`<div class="f"><label for="${id}">${es(lab)}</label><div class="kotak"><input id="${id}" data-key="${key}" inputmode="decimal" autocomplete="off" value="${es(teks(x))}" ${ar}><span>${es(sat)}</span></div>${tip}</div>`}
+
+function buka(id){kini=KALK.find(k=>k.id===id)||KALK[0];document.title=kini.nama+" – Kalkulator Kelautan";document.querySelectorAll("#daftar button").forEach(b=>b.dataset.id===kini.id?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("#pilih").value=kini.id;
+ $("#utama").innerHTML=`<div class="kepala">${kini.grup==="Anjungan"?'<img class="p" src="gambar/anjungan.jpg" alt="">':'<img class="b" src="gambar/breakwater.jpg" alt="">'}<div><h1>${kini.nama}</h1><p class="ket">${es(kini.ket)} <strong>Kapan dipakai:</strong> ${es(KAPAN[kini.id])}</p></div></div><div class="alat"><button type="button" id="b-contoh">Kembalikan ke contoh</button><button type="button" id="b-salin">Salin hasil</button><button type="button" id="b-cetak">Cetak atau simpan PDF</button></div><div class="isi ${kini.input.some(i=>(i[4]||{}).tabel)?"satu":""}"><section><h2 class="j">Data masukan</h2><p class="ket" style="font-size:.92rem;margin:0 0 6px">Contoh awal: ${es(kini.contoh)}.</p><form id="form" onsubmit="return false"></form></section><section><h2 class="j">Hasil</h2><div id="hasil" aria-live="polite"></div></section></div><div id="langkah" class="lang"></div>`;
+ $("#b-contoh").onclick=()=>{simpan[kini.id]=bawaan(kini);isiForm();hitung()};$("#b-cetak").onclick=()=>print();$("#b-salin").onclick=salin;isiForm();hitung()}
+function isiForm(){$("#form").innerHTML=kini.input.map(kolom).join("")}
+$("#utama").addEventListener("input",e=>{const t=e.target,v=nilai(),tb=t.closest("table[data-key]");if(tb)v[tb.dataset.key][+t.dataset.r][+t.dataset.c]=t.value;else if(t.dataset.key)v[t.dataset.key]=t.value;else return;hitung()});
+$("#utama").addEventListener("click",e=>{const h=e.target.closest("[data-hapus]"),t=e.target.closest("[data-tambah]");if(h)nilai()[h.closest("table").dataset.key].splice(+h.dataset.hapus,1);else if(t)nilai()[t.dataset.tambah].push(klon(kini.input.find(i=>i[0]===t.dataset.tambah)[4].baru));else return;isiForm();hitung()});
+
+function hitung(){tulis();const{v,salah}=bacaNilai(kini,nilai());document.querySelectorAll("#form [aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));akhir=null;
+ let r;try{if(salah.length){salah.forEach(([k])=>$("#i-"+k)?.setAttribute("aria-invalid","true"));throw Error(salah.map(s=>s[1]).join("\n"))}r=kini.hitung(v)}catch(e){$("#hasil").innerHTML=`<div class="awas">${e.message.split("\n").map(m=>`<p>${es(m)}</p>`).join("")}</div>`;$("#langkah").innerHTML="";return}
+ akhir=r;$("#hasil").innerHTML=(r.gambar||"")+(r.peringatan.length?`<div class="awas">${r.peringatan.map(p=>`<p>${es(p)}</p>`).join("")}</div>`:"")+`<div class="gulir"><table class="hasil"><tbody>${r.hasil.map(([n,x,s,d,k,ok])=>`<tr class="${k?"k":""}"><td>${es(n)}</td><td class="${typeof x==="string"?"kata":""}">${es(fmt(x,d))}${s?" "+es(s):""}</td>${r.hasil.some(q=>q[5]!==undefined)?`<td>${ok===undefined?"":ok?'<span class="ok">Memenuhi</span>':'<span class="gagal">Belum memenuhi</span>'}</td>`:""}</tr>`).join("")}</tbody></table></div>`;
+ $("#langkah").innerHTML=(r.langkah.length?`<h2 class="j">Langkah hitungan</h2><ol>${r.langkah.map(([a,b,c])=>`<li>${es(a)}<span class="r">${es(b)}</span>${es(c)}</li>`).join("")}</ol>`:"")+`<p class="catat">${es(r.catatan?r.catatan+" ":"")}Untuk belajar dan cek tangan. Periksa ke standar asli sebelum dipakai di pekerjaan nyata.</p>`}
+async function salin(){const b=$("#b-salin");if(!akhir)return;const v=nilai(),t=[kini.nama,"","Data masukan",...kini.input.map(([k,l,s,,o={}])=>o.tabel?l+":\n"+[o.tabel.map(c=>c[0]),...v[k]].map(r=>"  "+r.map(teks).join("\t")).join("\n"):`${l}: ${teks(v[k])} ${s}`.trim()),"","Hasil",...akhir.hasil.map(([n,x,s,d,,ok])=>`${n}: ${fmt(x,d)} ${s}`.trim()+(ok===undefined?"":ok?" (memenuhi)":" (belum memenuhi)")),"","Langkah",...akhir.langkah.map(([a,q,c],i)=>`${i+1}. ${a}: ${q} → ${c}`),...(akhir.peringatan.length?["","Catatan",...akhir.peringatan]:[])].join("\n");
+ let ok=true;try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.append(a);a.select();ok=document.execCommand("copy");a.remove()}b.textContent=ok?"Hasil tersalin":"Gagal menyalin";setTimeout(()=>b.textContent="Salin hasil",1800)}
+addEventListener("hashchange",()=>{buka(location.hash.slice(1));scrollTo(0,0)});buka(location.hash.slice(1));
+</script>
+</body>
+</html>

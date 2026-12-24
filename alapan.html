@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panduan ALAPAN – Teknik Kelautan</title><link rel="stylesheet" href="gaya.css"></head>
+<body>
+<header class="atas"><a class="merek" href="index.html">Bekal Teknik Kelautan</a><a href="alapan.html" aria-current="page">Panduan ALAPAN</a><a href="kalkulator.html">Kalkulator</a></header>
+<section class="jaket" id="jaket"><div><h1>Tugas besar anjungan, dari soal sampai sidang</h1>
+<p>Panduan ini menjelaskan urutan kerja, alasan di baliknya, dan kesalahan yang sering terjadi. Tidak ada kunci jawaban di sini. Angka batas bisa berbeda tiap tahun, jadi soal dan dosenmu selalu yang menentukan.</p>
+<p class="redup" id="diperiksa"></p>
+<h2 style="margin-top:30px">Kenali bagian jacket</h2><p>Klik bagian di gambar, atau pilih namanya. Klik sekali lagi untuk kembali ke gambar utuh.</p><div class="bagian" id="bagian"></div><div id="info" aria-live="polite"></div></div>
+<div class="foto" id="foto"><img src="gambar/penampang.jpg" alt="Penampang anjungan berkaki empat: geladak di atas air, jacket di dalam air, dan pile yang menembus lapisan tanah"><img id="sorot" alt=""><p class="label">Ilustrasi 3D, bukan ukuran desain</p></div></section>
+<div class="dua">
+<nav aria-label="Isi halaman"><a href="#tahap">Urutan kerja</a><a href="#merah">Kalau hasilnya merah</a><a href="#tanya">Pertanyaan umum</a><a href="#sidang">Latihan sidang</a><a href="#cek">Daftar periksa</a><a href="#kamus">Kamus</a></nav>
+<main>
+<section id="tahap"><h2>Urutan kerja</h2><p>Jangan lanjut sebelum bagian "Cek dulu" beres. Kesalahan di tahap awal terbawa sampai laporan.</p><div id="d-tahap"></div></section>
+<section id="merah"><h2>Kalau hasilnya merah</h2><p>Periksa dulu apakah bebannya benar. Setelah itu baru ubah ukuran.</p><div class="gulir"><table class="tumpuk"><thead><tr><th>Yang terlihat</th><th>Kemungkinan sebab</th><th>Yang dilakukan lebih dulu</th></tr></thead><tbody id="d-merah"></tbody></table></div></section>
+<section id="tanya"><h2>Pertanyaan umum</h2><div id="d-tanya"></div></section>
+<section id="sidang"><h2>Latihan sidang</h2><p>Jawab dulu dengan suara keras, baru buka jawabannya.</p><div id="d-sidang"></div></section>
+<section id="cek"><h2>Daftar periksa sebelum mengumpulkan</h2><p id="maju" aria-live="polite"></p><progress id="bar" aria-label="Kemajuan daftar periksa"></progress><div id="d-cek" class="cek"></div><p style="margin-top:16px"><button type="button" id="ulang">Kosongkan centang</button> <button type="button" onclick="print()">Cetak halaman</button></p></section>
+<section id="kamus"><h2>Kamus istilah</h2><label for="cari">Cari istilah</label><br><input id="cari" type="search" autocomplete="off"><dl id="d-kamus"></dl></section>
+</main></div>
+<script src="alapan-isi.js"></script><script src="gambar/peta-bagian.js"></script>
+<script>
+const $=s=>document.querySelector(s),es=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const daftar=a=>`<ul>${a.map(x=>`<li>${es(x)}</li>`).join("")}</ul>`,buka=([q,a])=>`<details><summary>${es(q)}</summary><div><p>${es(a)}</p></div></details>`;
+$("#diperiksa").textContent=DIPERIKSA;
+$("#bagian").innerHTML=Object.entries(BAGIAN).map(([k,v])=>`<button type="button" data-k="${k}">${es(v[0])}</button>`).join("");
+let kini;
+function kosong(){kini=null;$("#sorot").removeAttribute("src");document.querySelectorAll("#bagian button").forEach(b=>b.setAttribute("aria-pressed",false));$("#info").innerHTML="<p>Belum ada bagian yang dipilih.</p>"}
+function pilih(k){if(k===kini)return kosong();document.querySelectorAll("#bagian button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("#sorot").src=`gambar/sorot-${k}.webp`;kini=k;$("#info").innerHTML=`<h3>${es(BAGIAN[k][0])}</h3><p>${es(BAGIAN[k][1])}</p>`}
+$("#bagian").onclick=e=>{const b=e.target.closest("button");if(b)pilih(b.dataset.k)};kosong();
+// klik di gambar: cari bagian terdekat di peta kecil PETA (dibuat bersama gambarnya)
+$("#foto").onclick=e=>{const r=$("#foto").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*PETA.lebar,y=(e.clientY-r.top)/r.height*PETA.baris.length;let d=16,k=null;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const c=(PETA.baris[Math.floor(y)+j]||"")[Math.floor(x)+i],q=i*i+j*j;if(c&&c!=="0"&&q<d){d=q;k=PETA.nama[c-1]}}if(k)pilih(k)};
+$("#d-tahap").innerHTML=TAHAP.map((t,i)=>`<details id="t${i+1}" ${i?"":"open"}><summary>${i+1}. ${es(t.nama)}</summary><div><p>${es(t.tujuan)}</p><h3>Yang dikerjakan</h3>${daftar(t.kerja)}<h3>Cek dulu sebelum lanjut</h3>${daftar(t.cek)}<h3>Kesalahan yang sering terjadi</h3>${daftar(t.salah)}${t.alat?`<p><a class="tombol" href="kalkulator.html#${t.alat[0]}">Buka kalkulator: ${es(t.alat[1])}</a></p>`:""}</div></details>`).join("");
+$("#d-merah").innerHTML=MERAH.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${["","Sebab","Lakukan"][i]}">${i?es(c):`<strong>${es(c)}</strong>`}</td>`).join("")}</tr>`).join("");
+$("#d-tanya").innerHTML=TANYA.map(buka).join("");$("#d-sidang").innerHTML=SIDANG.map(buka).join("");
+const KUNCI="alapan-cek";let sudah=[];try{sudah=JSON.parse(localStorage.getItem(KUNCI))||[]}catch(e){}
+$("#d-cek").innerHTML=CEK.map(([j,a])=>`<h3>${es(j)}</h3>${a.map(x=>`<label><input type="checkbox" value="${es(j+": "+x)}" ${sudah.includes(j+": "+x)?"checked":""}><span>${es(x)}</span></label>`).join("")}`).join("");
+function maju(){const a=[...document.querySelectorAll("#d-cek input")],n=a.filter(x=>x.checked);$("#maju").textContent=`${n.length} dari ${a.length} selesai. Centangmu tersimpan di browser ini.`;$("#bar").max=a.length;$("#bar").value=n.length;try{localStorage.setItem(KUNCI,JSON.stringify(n.map(x=>x.value)))}catch(e){}}
+$("#d-cek").onchange=maju;$("#ulang").onclick=()=>{document.querySelectorAll("#d-cek input").forEach(x=>x.checked=false);maju()};maju();
+function kamus(){const q=$("#cari").value.trim().toLowerCase(),a=KAMUS.filter(k=>k.join(" ").toLowerCase().includes(q));$("#d-kamus").innerHTML=a.map(k=>`<dt>${es(k[0])}</dt><dd>${es(k[1])}</dd>`).join("")||"<p>Istilah itu belum ada di kamus.</p>"}
+$("#cari").oninput=kamus;kamus();
+function tuju(){const t=location.hash&&document.getElementById(location.hash.slice(1));if(t){if(t.tagName==="DETAILS")t.open=true;t.scrollIntoView()}}onhashchange=tuju;tuju();
+</script></body></html>
