@@ -6,8 +6,13 @@
 <section class="jaket" id="jaket"><div><h1>Tugas besar anjungan, dari soal sampai sidang</h1>
 <p>Panduan ini menjelaskan urutan kerja, alasan di baliknya, dan kesalahan yang sering terjadi. Tidak ada kunci jawaban di sini. Angka batas bisa berbeda tiap tahun, jadi soal dan dosenmu selalu yang menentukan.</p>
 <p class="redup" id="diperiksa"></p>
-<h2 style="margin-top:30px">Kenali bagian jacket</h2><p>Klik bagian di gambar, atau pilih namanya. Klik sekali lagi untuk kembali ke gambar utuh.</p><div class="bagian" id="bagian"></div><div id="info" aria-live="polite"></div></div>
-<div class="foto" id="foto"><img src="gambar/penampang.jpg" alt="Penampang anjungan berkaki empat: geladak di atas air, jacket di dalam air, dan pile yang menembus lapisan tanah"><img id="sorot" alt=""><p class="label">Ilustrasi 3D, bukan ukuran desain</p></div></section>
+<h2 style="margin-top:30px">Kenali bagian jacket</h2><p>Klik bagian di gambar, atau pilih namanya. Klik sekali lagi untuk kembali ke gambar utuh. Buka <strong>Putar 3D</strong> untuk melihatnya dari segala sisi.</p><div class="bagian" id="bagian"></div><div id="info" aria-live="polite"></div></div>
+<div class="foto" id="foto"><img src="gambar/penampang.jpg" alt="Penampang anjungan berkaki empat: geladak di atas air, jacket di dalam air, dan pile yang menembus lapisan tanah"><img id="sorot" alt=""><p class="label">Ilustrasi 3D, bukan ukuran desain</p><div class="buka"><button type="button" data-buka="foto">Perbesar</button><button type="button" data-buka="model">Putar 3D</button></div></div></section>
+<dialog id="layar" aria-label="Gambar anjungan layar penuh">
+<div class="bar"><div class="mode"><button type="button" data-buka="foto">Gambar</button><button type="button" data-buka="model">Putar 3D</button></div><button type="button" id="tutup">Tutup</button></div>
+<div class="bidang"><div id="l-foto" tabindex="0" aria-label="Gambar penampang, bisa digeser dan diperbesar"><div id="l-isi"><img id="l-gambar" alt="Penampang anjungan" draggable="false"><img id="l-sorot" alt="" draggable="false"></div></div><canvas id="l-model" tabindex="0" aria-label="Model 3D anjungan. Tombol panah untuk memutar, plus dan minus untuk memperbesar."></canvas>
+<p id="l-pesan" role="status"></p><div class="zum"><button type="button" id="z-tambah" aria-label="Perbesar">+</button><button type="button" id="z-kurang" aria-label="Perkecil">−</button><button type="button" id="z-awal">Awal</button><button type="button" id="z-air" aria-pressed="true">Air &amp; tanah</button></div></div>
+<div class="bawah"><div class="bagian" id="l-bagian"></div><p id="l-info" aria-live="polite"></p></div></dialog>
 <div class="dua">
 <nav aria-label="Isi halaman"><a href="#tahap">Urutan kerja</a><a href="#merah">Kalau hasilnya merah</a><a href="#tanya">Pertanyaan umum</a><a href="#sidang">Latihan sidang</a><a href="#cek">Daftar periksa</a><a href="#kamus">Kamus</a></nav>
 <main>
@@ -18,18 +23,19 @@
 <section id="cek"><h2>Daftar periksa sebelum mengumpulkan</h2><p id="maju" aria-live="polite"></p><progress id="bar" aria-label="Kemajuan daftar periksa"></progress><div id="d-cek" class="cek"></div><p style="margin-top:16px"><button type="button" id="ulang">Kosongkan centang</button> <button type="button" onclick="print()">Cetak halaman</button></p></section>
 <section id="kamus"><h2>Kamus istilah</h2><label for="cari">Cari istilah</label><br><input id="cari" type="search" autocomplete="off"><dl id="d-kamus"></dl></section>
 </main></div>
-<script src="alapan-isi.js"></script><script src="gambar/peta-bagian.js"></script>
+<script src="alapan-isi.js"></script><script src="gambar/peta-bagian.js"></script><script src="layar.js" defer></script>
 <script>
 const $=s=>document.querySelector(s),es=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const daftar=a=>`<ul>${a.map(x=>`<li>${es(x)}</li>`).join("")}</ul>`,buka=([q,a])=>`<details><summary>${es(q)}</summary><div><p>${es(a)}</p></div></details>`;
 $("#diperiksa").textContent=DIPERIKSA;
-$("#bagian").innerHTML=Object.entries(BAGIAN).map(([k,v])=>`<button type="button" data-k="${k}">${es(v[0])}</button>`).join("");
-let kini;
-function kosong(){kini=null;$("#sorot").removeAttribute("src");document.querySelectorAll("#bagian button").forEach(b=>b.setAttribute("aria-pressed",false));$("#info").innerHTML="<p>Belum ada bagian yang dipilih.</p>"}
-function pilih(k){if(k===kini)return kosong();document.querySelectorAll("#bagian button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("#sorot").src=`gambar/sorot-${k}.webp`;kini=k;$("#info").innerHTML=`<h3>${es(BAGIAN[k][0])}</h3><p>${es(BAGIAN[k][1])}</p>`}
-$("#bagian").onclick=e=>{const b=e.target.closest("button");if(b)pilih(b.dataset.k)};kosong();
+$("#bagian").innerHTML=$("#l-bagian").innerHTML=Object.entries(BAGIAN).map(([k,v])=>`<button type="button" data-k="${k}">${es(v[0])}</button>`).join("");
+let kini;const layarSorot=k=>window.saatSorot&&saatSorot(k);
+function kosong(){kini=null;layarSorot(null);$("#sorot").removeAttribute("src");document.querySelectorAll(".bagian button").forEach(b=>b.setAttribute("aria-pressed",false));$("#info").innerHTML="<p>Belum ada bagian yang dipilih.</p>"}
+function pilih(k){if(k===kini)return kosong();layarSorot(k);document.querySelectorAll(".bagian button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k===k));$("#sorot").src=`gambar/sorot-${k}.webp`;kini=k;$("#info").innerHTML=`<h3>${es(BAGIAN[k][0])}</h3><p>${es(BAGIAN[k][1])}</p>`}
+$("#bagian").onclick=$("#l-bagian").onclick=e=>{const b=e.target.closest("button");if(b)pilih(b.dataset.k)};kosong();
 // klik di gambar: cari bagian terdekat di peta kecil PETA (dibuat bersama gambarnya)
-$("#foto").onclick=e=>{const r=$("#foto").getBoundingClientRect(),x=(e.clientX-r.left)/r.width*PETA.lebar,y=(e.clientY-r.top)/r.height*PETA.baris.length;let d=16,k=null;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const c=(PETA.baris[Math.floor(y)+j]||"")[Math.floor(x)+i],q=i*i+j*j;if(c&&c!=="0"&&q<d){d=q;k=PETA.nama[c-1]}}if(k)pilih(k)};
+function bagianDi(r,e){const x=(e.clientX-r.left)/r.width*PETA.lebar,y=(e.clientY-r.top)/r.height*PETA.baris.length;let d=16,k=null;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const c=(PETA.baris[Math.floor(y)+j]||"")[Math.floor(x)+i],q=i*i+j*j;if(c&&c!=="0"&&q<d){d=q;k=PETA.nama[c-1]}}return k}
+$("#foto").onclick=e=>{if(e.target.closest("button"))return;const k=bagianDi($("#foto").getBoundingClientRect(),e);if(k)pilih(k)};
 $("#d-tahap").innerHTML=TAHAP.map((t,i)=>`<details id="t${i+1}" ${i?"":"open"}><summary>${i+1}. ${es(t.nama)}</summary><div><p>${es(t.tujuan)}</p><h3>Yang dikerjakan</h3>${daftar(t.kerja)}<h3>Cek dulu sebelum lanjut</h3>${daftar(t.cek)}<h3>Kesalahan yang sering terjadi</h3>${daftar(t.salah)}${t.alat?`<p><a class="tombol" href="kalkulator.html#${t.alat[0]}">Buka kalkulator: ${es(t.alat[1])}</a></p>`:""}</div></details>`).join("");
 $("#d-merah").innerHTML=MERAH.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${["","Sebab","Lakukan"][i]}">${i?es(c):`<strong>${es(c)}</strong>`}</td>`).join("")}</tr>`).join("");
 $("#d-tanya").innerHTML=TANYA.map(buka).join("");$("#d-sidang").innerHTML=SIDANG.map(buka).join("");

@@ -6,7 +6,9 @@
 - `alapan-isi.js`: **isi panduan ALAPAN. Ini yang diubah tiap tahun.**
 - `kalkulator.html`: 17 kalkulator dalam satu berkas
 - `gaya.css`: warna dan tata letak halaman depan dan panduan. Warna kalkulator ada di awal `kalkulator.html`
-- `gambar/`: gambar 3D, sorotan tiap bagian jacket (`sorot-….webp`), dan peta kliknya (`peta-bagian.js`)
+- `gambar/`: gambar 3D, sorotan tiap bagian jacket (`sorot-….webp`), peta kliknya (`peta-bagian.js`), dan bentuk model 3D (`model-anjungan.js`)
+- `layar.js`: tampilan layar penuh (perbesar dan putar)
+- `model-3d.js`: penggambar model 3D
 
 ## Mengubah isi
 1. Buka `alapan-isi.js` dengan Notepad atau VS Code.
@@ -16,7 +18,7 @@
 
 ## Mengganti gambar
 - `anjungan.jpg` dan `breakwater.jpg` boleh diganti foto lain dengan nama yang sama. Pakai foto sendiri atau yang lisensinya mengizinkan.
-- `penampang.jpg` jangan diganti sendirian, karena sorotan dan peta kliknya dibuat pas untuk gambar itu.
+- `penampang.jpg` dan `penampang-besar.jpg` jangan diganti sendirian, karena sorotan dan peta kliknya dibuat pas untuk gambar itu.
 
 ## Yang tidak boleh dimasukkan
 - Kunci jawaban, laporan, atau model milik kelompok
