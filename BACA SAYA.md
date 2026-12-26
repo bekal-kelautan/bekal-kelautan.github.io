@@ -36,6 +36,8 @@ Di `TAHAP`, `alat` menambah tombol ke kalkulator dan `coba` menambah tombol ke s
 - Nama, NIM, atau kontak pribadi
 
 ## Menerbitkan
+Setiap kali mengubah berkas `.css` atau `.js`, ganti juga angka `?v=20261227` di keempat berkas `.html` dengan tanggal hari itu. Tanpa ini, orang yang pernah membuka situs bisa melihat tampilan berantakan karena browsernya masih memakai berkas lama.
+
 Seluruh folder bisa ditaruh di GitHub Pages. Pakai akun himpunan supaya bisa diteruskan. Tunjuk satu atau dua pengurus tiap angkatan.
 
 ## Serah terima tiap tahun
