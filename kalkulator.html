@@ -3,16 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Gelombang, anjungan, geoteknik, dan konstruksi, lengkap dengan langkah hitungannya."><meta name="theme-color" content="#07404c"><link rel="icon" href="gambar/ikon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="gambar/ikon-180.png">
+<meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:site_name" content="Bekal Teknik Kelautan"><meta property="og:title" content="17 kalkulator kelautan"><meta property="og:description" content="Gelombang, anjungan, geoteknik, dan konstruksi, lengkap dengan langkah hitungannya."><meta property="og:url" content="https://bekal-kelautan.github.io/kalkulator"><meta property="og:image" content="https://bekal-kelautan.github.io/gambar/pratinjau.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <title>Kalkulator Kelautan</title><script src="alamat.js"></script>
 <style>
 :root{color-scheme:light dark;--bg:#fff;--panel:#e9f1f1;--laut:#c4dfe3;--laut2:#9cc7ce;--darat:#e6d3a3;--ink:#0c2b34;--ink2:#46636b;--garis:#c5d5d7;--aksen:#b93a08;--ok:#17694a;--gagal:#b3261e;--field:#fff;--dalam:#07404c}
 @media(prefers-color-scheme:dark){:root{--bg:#081e25;--panel:#0f2d36;--laut:#17505d;--laut2:#2b6c7a;--darat:#8a7336;--ink:#e6f0f1;--ink2:#a2bcc1;--garis:#264751;--aksen:#ff9a5c;--ok:#6fd0a4;--gagal:#ff9a90;--field:#081e25;--dalam:#053640}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,sans-serif;display:grid;grid-template-columns:250px minmax(0,1fr);grid-template-rows:auto 1fr;min-height:100vh}
 h1,h2,h3,.merek{font-family:Bahnschrift,"DIN Alternate","Segoe UI",sans-serif;font-weight:600;line-height:1.2;margin:0}
-nav{background:var(--dalam);color:#eef7f7;padding:20px 12px;position:sticky;top:0;height:100vh;overflow:auto}
-.merek{font-size:1.25rem;padding:0 10px 12px}
-.balik{margin:0;padding:0 10px 8px;font-size:.92rem}a{color:var(--aksen)}nav a{color:#fff}
+nav{background:var(--dalam);color:#eef7f7;padding:10px 12px 20px;position:sticky;top:58px;height:calc(100vh - 58px);overflow:auto}
+/* bilah atas, sama dengan di gaya.css */
+.atas{grid-column:1/-1;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:6px 26px;flex-wrap:wrap;background:var(--dalam);color:#eef7f7;padding:10px max(5vw,18px);font-size:17px;line-height:1.6}
+.atas .merek{font-size:1.15rem;line-height:1.12;margin-right:auto}.atas a{color:inherit;text-decoration:none;padding:5px 0;border-bottom:2px solid transparent}.atas a:hover,.atas a[aria-current]{border-color:#ff8a3d}
+a{color:var(--aksen)}
 nav h2{font-size:.9rem;color:#ffa264;padding:14px 10px 4px}
 nav button{display:block;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:.95rem;padding:6px 10px;border-radius:4px;cursor:pointer}
 nav button:hover{background:#14596a}
@@ -62,12 +66,14 @@ svg text{fill:var(--ink);font:17px "Segoe UI",sans-serif}
 .isi>section{min-width:0}
 @media(max-width:1000px){.isi{grid-template-columns:minmax(0,1fr)}}
 .hasil td.kata{white-space:normal;font-size:1rem}.hasil tr.k td.kata{font-size:1.1rem}
-@media(max-width:760px){.hasil td{padding:6px 4px}body{display:block}nav{position:static;height:auto;border:0;padding:12px 16px}nav .daftar{display:none}#pilih{display:block}.merek{padding:0 0 8px}main{padding:0 0 40px}main>:not(.kepala){margin-inline:16px}.kepala{padding:20px 16px;min-height:190px}.kepala::after{background:rgba(3,38,47,.70)}}
-@media print{.kepala{min-height:0;padding:0;background:none;color:#000}.kepala img,.kepala::after{display:none}.kepala .ket{color:#333}main>:not(.kepala){margin-inline:0}nav,.alat,.tbl button{display:none!important}body{display:block}main{padding:0}.isi{grid-template-columns:1fr 1.4fr}}
+@media(max-width:560px){.atas{gap:0 20px}.atas .merek{width:100%}}
+@media(max-width:760px){.hasil td{padding:6px 4px}body{display:block}nav{position:static;height:auto;border:0;padding:12px 16px}nav .daftar{display:none}#pilih{display:block}main{padding:0 0 40px}main>:not(.kepala){margin-inline:16px}.kepala{padding:20px 16px;min-height:190px}.kepala::after{background:rgba(3,38,47,.70)}}
+@media print{.kepala{min-height:0;padding:0;background:none;color:#000}.kepala img,.kepala::after{display:none}.kepala .ket{color:#333}main>:not(.kepala){margin-inline:0}.atas,nav,.alat,.tbl button{display:none!important}body{display:block}main{padding:0}.isi{grid-template-columns:1fr 1.4fr}}
 </style>
 </head>
 <body>
-<nav aria-label="Daftar kalkulator"><div class="merek">Kalkulator Kelautan</div><p class="balik"><a href="index.html">Beranda</a> · <a href="alapan.html">Panduan ALAPAN</a> · <a href="simulator.html">Simulator jacket</a></p><select id="pilih" aria-label="Pilih kalkulator"></select><div class="daftar" id="daftar"></div></nav>
+<header class="atas"><a class="merek" href="index.html">Bekal Teknik Kelautan</a><a href="alapan.html">Panduan ALAPAN</a><a href="simulator.html">Simulator</a><a href="kalkulator.html" aria-current="page">Kalkulator</a></header>
+<nav aria-label="Daftar kalkulator"><select id="pilih" aria-label="Pilih kalkulator"></select><div class="daftar" id="daftar"></div></nav>
 <main id="utama"></main>
 
 <script id="mesin">

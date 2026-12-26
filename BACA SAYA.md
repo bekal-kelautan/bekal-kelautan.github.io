@@ -21,9 +21,14 @@
 3. Buka `alapan.html` di browser. Kalau halamannya kosong, biasanya ada koma atau tanda kutip yang hilang.
 4. Setelah dosen atau asisten memeriksa, ganti `DIPERIKSA` dengan jabatan pemeriksa dan tanggalnya.
 
+Di `TAHAP`, `alat` menambah tombol ke kalkulator dan `coba` menambah tombol ke simulator. Kalau nama tahap diubah, tanda selesai milik pembaca untuk tahap itu ikut hilang.
+
 ## Mengganti gambar
 - `anjungan.jpg` dan `breakwater.jpg` boleh diganti foto lain dengan nama yang sama. Pakai foto sendiri atau yang lisensinya mengizinkan.
 - `penampang.jpg` dan `penampang-besar.jpg` jangan diganti sendirian, karena sorotan dan peta kliknya dibuat pas untuk gambar itu.
+
+- `coba-28.webp` sampai `coba-50.webp` adalah tangkapan simulator untuk bagian "Coba rancang jacket sendiri" di halaman depan. Kalau rumus atau rancangan awal simulator berubah, ambil ulang gambarnya dan samakan angka di `COBA` dalam `index.html`.
+- `pratinjau.jpg` muncul saat link dibagikan di WhatsApp. `ikon.svg` dan `ikon-180.png` adalah ikon situs.
 
 ## Yang tidak boleh dimasukkan
 - Kunci jawaban, laporan, atau model milik kelompok
