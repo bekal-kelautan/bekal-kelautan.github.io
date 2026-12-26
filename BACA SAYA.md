@@ -10,6 +10,7 @@
 - `layar.js`: tampilan layar penuh (perbesar dan putar)
 - `model-3d.js`: penggambar model 3D
 - `simulator.html`, `simulator.css`, dan `simulator.js`: tampilan simulator jacket. Contoh rancangan ada di `CONTOH`
+- `alamat.js`: merapikan alamat halaman di situs (tanpa `.html`)
 - `gambar-jacket.js`: penggambar 3D simulator
 - `jacket.js`: menyusun jacket, beban, dan cek UC. Angka awal dan batas isian ada di baris atas
 - `mesin-struktur.js`: gelombang, Morison, rangka 3D, dan tegangan ijin API. Kalau rumusnya diubah, bandingkan lagi dengan SACS dan perbarui bagian "Seberapa bisa dipercaya" di `simulator.html`
