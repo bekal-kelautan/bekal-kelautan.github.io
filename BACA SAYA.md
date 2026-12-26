@@ -26,8 +26,7 @@ Di `TAHAP`, `alat` menambah tombol ke kalkulator dan `coba` menambah tombol ke s
 ## Mengganti gambar
 - `anjungan.jpg` dan `breakwater.jpg` boleh diganti foto lain dengan nama yang sama. Pakai foto sendiri atau yang lisensinya mengizinkan.
 - `penampang.jpg` dan `penampang-besar.jpg` jangan diganti sendirian, karena sorotan dan peta kliknya dibuat pas untuk gambar itu.
-
-- `coba-28.webp` sampai `coba-50.webp` adalah tangkapan simulator untuk bagian "Coba rancang jacket sendiri" di halaman depan. Kalau rumus atau rancangan awal simulator berubah, ambil ulang gambarnya dan samakan angka di `COBA` dalam `index.html`.
+- `coba-28.webp` sampai `coba-50.webp` adalah gambar maket untuk bagian "Coba rancang jacket sendiri" di halaman depan. Warna pipanya diambil dari hitungan simulator. Kalau rumus atau rancangan awal simulator berubah, buat ulang gambarnya dan samakan angka di `COBA` dalam `index.html`.
 - `pratinjau.jpg` muncul saat link dibagikan di WhatsApp. `ikon.svg` dan `ikon-180.png` adalah ikon situs.
 
 ## Yang tidak boleh dimasukkan

@@ -29,7 +29,8 @@ button:hover,.tombol:hover{background:var(--panel)}
 /* beranda */
 .pembuka{position:relative;min-height:min(86vh,800px);display:flex;background:#a9c4d6;color:#0a2630;overflow:hidden}
 .pembuka img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 60%}
-.pembuka div{position:relative;padding-block:clamp(36px,8vh,92px);max-width:calc(max(5vw,18px) + 590px)}
+.pembuka::after{content:"";position:absolute;inset:0;background:linear-gradient(98deg,rgba(214,231,243,.66),rgba(214,231,243,.40) 34%,rgba(214,231,243,0) 60%)}
+.pembuka div{position:relative;z-index:1;padding-block:clamp(36px,8vh,92px);max-width:calc(max(5vw,18px) + 590px)}
 .pembuka p{font-size:1.16rem;max-width:42ch;margin-bottom:22px}
 .pembuka .tombol{margin:0 8px 8px 0}
 .pembuka .tombol:not(.utama){background:#fff;color:#0a2630;border-color:#fff}
@@ -127,7 +128,7 @@ progress{width:100%;height:12px;accent-color:var(--aksen)}
 dl{margin:0}dt{font-weight:600;padding-top:10px}dd{margin:0;padding-bottom:10px;border-bottom:1px solid var(--garis);max-width:75ch}
 
 @media(max-width:860px){
- .pembuka{min-height:0;display:block;background:#b4cbe0}.pembuka div{padding-block:30px 0}.pembuka img{position:static;height:auto;aspect-ratio:1/1.02;margin-top:-34px;object-position:70% 50%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}.pembuka{display:flex;flex-direction:column-reverse}
+ .pembuka{min-height:0;display:block;background:linear-gradient(#b3cce1,#8fb0cf 62%)}.pembuka::after{display:none}.pembuka div{padding-block:30px 0}.pembuka img{position:static;height:auto;aspect-ratio:1/1.02;margin-top:-34px;object-position:70% 50%;-webkit-mask-image:linear-gradient(transparent,#000 26%);mask-image:linear-gradient(transparent,#000 26%)}.pembuka{display:flex;flex-direction:column-reverse}
  .dalam,.jaket,.dua{grid-template-columns:minmax(0,1fr)}
  .dalam>div{padding-right:max(5vw,18px)}.dalam>img{aspect-ratio:1}
  .foto{position:relative;top:0}.jaket>div:first-child{padding-right:max(5vw,18px);padding-bottom:18px}#info{min-height:0}
